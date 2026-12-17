@@ -1,0 +1,23 @@
+# Cloudflare settings for the Clemens landing pages.
+# Cloudflare reads this file every time the GitHub repo changes.
+
+name = "clemens-landers"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[vars]
+# Verified inbox(es) that receive each lead, comma separated.
+# Each address must be verified in Cloudflare > Email Routing > Destination addresses.
+LEAD_TO = ""
+# Sender address on a domain that uses Cloudflare Email Routing (e.g. leads@clemensgutters.com).
+LEAD_FROM = ""
+
+# Turn this on once Email Routing is enabled on the sending domain
+# (remove the # at the start of the next two lines):
+# [[send_email]]
+# name = "LEADS_EMAIL"

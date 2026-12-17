@@ -1,2 +1,34 @@
-# clemens-landers
-Landers for PPC and Facebook
+# Clemens Home Solutions landing pages
+
+Paid-ad landing pages (starting with FB Gutters), hosted on Cloudflare and updated through this repo.
+Every change pushed to `main` goes live automatically in about a minute.
+
+## Pages
+
+| Path | Page | Ads |
+|---|---|---|
+| `/fb-gutters/` | Gutters, Facebook version (tracking number 765-358-7027) | Facebook / Instagram |
+| `/` | Redirects to `/fb-gutters/` | |
+
+## How leads work
+
+1. The homeowner submits the form.
+2. `src/worker.js` checks it and emails it to the inbox(es) in `LEAD_TO` (`wrangler.toml`).
+3. The page shows the thank-you message and sends a "Lead" event to Meta (if the Pixel ID is set).
+
+If email isn't set up yet, the form tells the homeowner to call instead, so no lead is silently lost.
+
+## Still to set before launch
+
+- [ ] `LEAD_TO` and `LEAD_FROM` in `wrangler.toml`, then turn on the `send_email` block
+- [ ] Email Routing enabled on the sending domain, and each lead inbox verified
+- [ ] Meta Pixel ID: `window.CLEMENS_PIXEL_ID` near the top of each page
+- [ ] Custom domain (e.g. go.clemenshomesolutions.com) added in Cloudflare
+- [ ] GreenSky approval of the "$2 a day" offer and financing disclosure
+- [ ] Remove `noindex` only if the pages should appear in search (not needed for ads)
+
+## Folder layout
+
+- `public/` – the pages and photos visitors load
+- `src/worker.js` – the form handler
+- `wrangler.toml` – Cloudflare settings
