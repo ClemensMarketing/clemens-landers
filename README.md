@@ -8,7 +8,11 @@ Every change pushed to `main` goes live automatically in about a minute.
 | Path | Page | Ads |
 |---|---|---|
 | `/fb-gutters/` | Gutters, Facebook version (tracking number 765-358-7027) | Facebook / Instagram |
-| `/` | Redirects to `/fb-gutters/` | |
+| `/` | clemensgutters.com home page: same offer, main office number (765-741-8214), not credited to Facebook | Trucks, signs, word of mouth |
+
+## Editing the page
+
+`public/index.html` is a copy of `public/fb-gutters/index.html`. Edit the FB page, then copy it over the home page so they stay identical (the page picks its phone number and tracking from its address).
 
 ## How leads work
 

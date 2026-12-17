@@ -2,15 +2,13 @@
  * Clemens Home Solutions landing pages (Cloudflare Workers + static assets)
  *
  * - Serves the landers in /public (e.g. /fb-gutters/, /ppc-gutters/).
- * - "/" redirects to the default lander.
+ * - "/" (public/index.html) is the clemensgutters.com home page: same offer, office number.
  * - POST /api/lead receives the form, checks it, and emails the lead to the
  *   verified inbox(es) in LEAD_TO. If email isn't set up yet, it answers 503 so
  *   the page shows the homeowner a "please call us" message instead of
  *   silently losing the lead.
  */
 import { EmailMessage } from "cloudflare:email";
-
-const DEFAULT_LANDER = "/fb-gutters/";
 
 export default {
   async fetch(request, env) {
@@ -19,10 +17,6 @@ export default {
     if (url.pathname === "/api/lead") {
       if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
       return handleLead(request, env, url);
-    }
-
-    if (url.pathname === "/" || url.pathname === "") {
-      return Response.redirect(url.origin + DEFAULT_LANDER + url.search, 302);
     }
 
     return env.ASSETS.fetch(request);

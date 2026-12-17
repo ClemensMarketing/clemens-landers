@@ -631,8 +631,17 @@ CONFIG.routes["ppc-gutters"] = Object.assign({}, CONFIG.routes["fb-gutters"], {
   lp: CONFIG.routes["ppc-gutters"].lp
 });
 
+/* clemensgutters.com home page: same offer as FB Gutters, but it isn't ad traffic,
+   so it uses the main office number and doesn't credit visits to Facebook. */
+CONFIG.routes["home-gutters"] = Object.assign({}, CONFIG.routes["fb-gutters"], {
+  label: "Gutters Home Page",
+  channel: "Website",
+  phone: "765-741-8214",
+  fallback: { utm_source: "(direct)", utm_medium: "(none)" }
+});
+
 /* ===================== Template engine (no edits needed below) ===================== */
-const ROUTE_KEYS = ["fb-gutters","fb-windows","ppc-gutters","ppc-windows"]; // fb-gutters is the primary build
+const ROUTE_KEYS = ["fb-gutters","fb-windows","ppc-gutters","ppc-windows","home-gutters"]; // fb-gutters is the primary build
 const G = CONFIG.global;
 let notesOn = false;
 let homeownerView = false; // preview only: shows the page as it will look live, with placeholders and notes hidden
@@ -646,6 +655,7 @@ const ext = (href, text, cls="textlink") => `<a class="${cls}" href="${esc(href)
 function routeFromLocation(){
   const h = location.hash.slice(1);
   if (ROUTE_KEYS.includes(h)) return h;
+  if (location.pathname === "/" || location.pathname === "/index.html") return "home-gutters";
   const m = location.pathname.match(/(fb|ppc)-(windows|gutters)/);
   return m ? m[0] : "fb-gutters";
 }

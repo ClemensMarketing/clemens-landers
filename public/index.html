@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<script>window.CLEMENS_PIXEL_ID = "1021476425375690"; /* Meta Pixel ID goes here */</script>
+<title>Clemens Home Solutions | Free Planning Estimate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+/* ===== Brand tokens: Navy 655 C, Gold 1235 C, white. Neutrals are navy tints only. ===== */
+:root{
+  --navy:#002C59; --gold:#FFB81C; --white:#FFFFFF;
+  --bg:#FFFFFF; --surface:#F2F5F8; --ink:#002C59; --muted:#45596F; --rule:#D3DCE6;
+  --band:#002C59; --band-ink:#FFFFFF; --band-muted:#C3CFDC;
+  --card:#FFFFFF; --card-ink:#002C59; --link:#002C59; --error:#A3001B; --error-bg:#FBEAEC;
+  --font:"Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#001A36; --surface:#002346; --ink:#FFFFFF; --muted:#B7C5D4; --rule:#1E4268;
+    --band:#00284F; --card:#002C59; --card-ink:#FFFFFF; --link:#FFFFFF; --error:#FFB4BE; --error-bg:#3A0F1A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#001A36; --surface:#002346; --ink:#FFFFFF; --muted:#B7C5D4; --rule:#1E4268;
+  --band:#00284F; --card:#002C59; --card-ink:#FFFFFF; --link:#FFFFFF; --error:#FFB4BE; --error-bg:#3A0F1A;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 116px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-0.015em}
+h2{font-size:clamp(1.5rem,3.6vw,2.125rem);font-weight:800;max-width:24ch}
+h3{font-size:1.125rem;font-weight:700}
+p{margin:0}
+.measure{max-width:62ch}
+section{padding:64px 0}
+@media (max-width:720px){section{padding:48px 0}}
+
+/* ===== Preview controls (not part of the live page) ===== */
+.pv{background:#E9EEF3;color:#002C59;border-bottom:2px solid #002C59;font-size:.875rem}
+.pv .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:10px;padding-bottom:10px}
+.pv strong{font-weight:700}
+.pv nav{display:flex;flex-wrap:wrap;gap:6px}
+.pv nav a{padding:6px 10px;border:1px solid #002C59;text-decoration:none;color:#002C59;font-weight:600;background:#fff}
+.pv nav a[aria-current="page"]{background:#002C59;color:#fff}
+.pv label{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.note{display:block;margin-top:8px;padding:6px 10px;border:1px dashed currentColor;font-size:.8125rem;font-weight:600;line-height:1.4;background:var(--surface);color:var(--ink)}
+.band .note,.hero .note{background:rgba(255,255,255,.08);color:var(--band-ink)}
+.note::before{content:"Review: "}
+.slot{border:2px dashed var(--gold);padding:14px 16px;font-size:.9375rem;font-weight:600}
+
+/* ===== Header ===== */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:104px;gap:12px;padding-top:8px;padding-bottom:8px}
+.logo-slot{display:flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border:1px dashed var(--gold);color:var(--gold);font-size:.75rem;font-weight:700;text-decoration:none;line-height:1.2;text-align:center}
+.logo{display:block;line-height:0}
+.logo img{height:88px;width:auto}
+@media (max-width:720px){.logo img{height:64px}}
+.foot .flogo{display:block;width:180px;height:auto;margin-bottom:6px}
+.call{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:1rem;padding:10px 0}
+.hdr-ctas{display:flex;align-items:center;gap:12px}
+.hdr-call .hc-txt{display:flex;flex-direction:column;line-height:1.1}
+.hdr-call .hc-txt small{font-size:.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.hdr-call{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--gold);border:2px solid var(--gold);color:var(--navy);text-decoration:none;font-weight:800;font-size:1.125rem;letter-spacing:.01em;white-space:nowrap}
+.hdr-call svg{color:var(--navy);flex:none}
+.hdr-call:hover{filter:brightness(.96)}
+.hdr-est{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:800;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.hdr-est:hover{border-color:var(--gold)}
+.hdr-ctas.no-phone .hdr-est{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media (max-width:720px){.hdr-est{display:none}.hdr-ctas.no-phone .hdr-est{display:inline-flex;min-height:44px;padding:0 14px;font-size:.9375rem}.hdr-call{min-height:46px;padding:0 12px;gap:8px;font-size:1rem}}
+@media (max-width:359px){.hdr-call span{display:none}}
+.call small{display:block;font-weight:500;font-size:.75rem;color:var(--band-muted)}
+.call svg{flex:none}
+
+/* ===== Hero ===== */
+.hero{background:var(--navy);color:#fff;padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:28px}}
+.hero h1{font-size:clamp(2rem,5.2vw,3.25rem);font-weight:800;letter-spacing:-0.025em;line-height:1.06;max-width:16ch}
+.hero .sub{margin-top:18px;font-size:1.125rem;color:var(--band-muted);max-width:52ch}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:10px 1fr;column-gap:12px;align-items:baseline;font-weight:600}
+.facts li .note{grid-column:2}
+.facts li::before{content:"";flex:none;width:10px;height:10px;background:var(--gold);transform:translateY(-1px)}
+.hero .photo{margin-top:28px}
+.hero .offer{margin-top:24px}
+.lead-offer{border-left:6px solid var(--gold);padding:2px 0 2px 20px}
+.hero .lead-h{max-width:17ch}
+.lead-t{margin-top:14px;font-weight:700;font-size:clamp(1.125rem,2.2vw,1.375rem);line-height:1.35;color:var(--gold)}
+.lead-d{margin-top:10px;font-size:.875rem;line-height:1.45;max-width:60ch}
+.lead-d a{color:#fff;font-weight:600;text-underline-offset:3px}
+.fin-star{color:inherit;text-decoration:none;padding:0 4px}
+.fin-terms{background:var(--surface);padding:40px 0 44px;font-size:.875rem;line-height:1.55;color:var(--ink)}
+.fin-terms h2{font-size:1rem;font-weight:800;text-transform:none;letter-spacing:0;max-width:none}
+.fin-terms p{margin-top:10px;max-width:110ch}
+.ehl-row{display:flex;align-items:center;gap:10px;font-weight:700}
+.ehl{width:30px;height:30px;flex:none;color:var(--ink)}
+.btn.lead-cta{margin-top:26px;width:auto;min-width:320px;padding:20px 34px;font-size:1.25rem;font-weight:900;text-transform:uppercase;letter-spacing:.03em;border-radius:12px}
+@media (max-width:720px){.btn.lead-cta{width:100%;min-width:0;font-size:1.0625rem;padding:18px 16px;letter-spacing:.01em}}
+.lead-g{margin-top:24px;display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:1.1875rem;line-height:1.4;color:#fff;max-width:40ch}
+.lead-g svg{flex:none;color:var(--gold);margin-top:1px}
+.lead-g{align-items:center;gap:18px}
+.lead-offer + .lead-g{margin-top:28px}
+.gutter-art{display:block;width:300px;max-width:78%;height:auto;margin-top:18px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.30)) drop-shadow(0 14px 22px rgba(0,0,0,.25))}
+@media (max-width:720px){.gutter-art{width:230px}}
+.hero.has-bg{position:relative;isolation:isolate;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;left:0;right:0;top:-200px;height:980px;z-index:-1;background-size:cover;background-position:50% 100%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#002C59 0%,rgba(0,44,89,.96) 30%,rgba(0,44,89,.6) 58%,rgba(0,44,89,.32) 100%),linear-gradient(180deg,rgba(0,44,89,.30) 0%,rgba(0,44,89,0) 22%,rgba(0,44,89,0) 68%,#002C59 100%)}
+.hx-eye{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.hx-dot{width:8px;height:8px;background:var(--gold);flex:none}
+.hero .hx h1.hx-h{margin-top:0;max-width:none;font-size:1rem;line-height:1;letter-spacing:0}
+.hx-l1{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(2.75rem,6.4vw,4.75rem);line-height:.92;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 24px rgba(0,20,45,.45);max-width:8ch}
+.hx-l1 em{font-style:normal;color:var(--gold)}
+.hx-offer{display:flex;align-items:stretch;margin-top:26px}
+.hx-low{display:flex;flex-direction:column;justify-content:center;white-space:nowrap;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.8125rem,1.4vw,.9375rem);line-height:1.4;color:#fff;padding-right:18px;margin-right:16px;border-right:3px solid var(--gold)}
+.hx-num{display:flex;align-items:flex-start;font-weight:900;color:var(--gold);font-size:clamp(5.75rem,12vw,8.75rem);line-height:.78;letter-spacing:-.05em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hx-cur{font-size:.4em;line-height:1;margin:.06em .06em 0 0;letter-spacing:0}
+.hx-unit{display:flex;flex-direction:column;justify-content:flex-end;margin-left:12px;font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(1.625rem,3.4vw,2.375rem);line-height:.9;letter-spacing:-.01em}
+.hx-unit .fin-star{color:var(--gold);font-size:.62em;vertical-align:.6em;padding:0 0 0 3px}
+.hx-sub{display:flex;align-items:center;gap:12px;margin-top:30px;font-weight:700;font-size:clamp(1.125rem,2vw,1.3125rem);line-height:1.3;color:#fff}
+.hx-sub svg{flex:none;color:var(--gold)}
+.hx + .lead-g{margin-top:28px;padding:14px 20px 14px 14px;background:rgba(0,30,62,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:none;width:fit-content}
+.hx{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hx .hx-l1{margin-inline:auto}
+.hx-offer{justify-content:center}
+.hx-low{text-align:left}
+.hx-unit{text-align:left}
+.hx-seal{display:flex;align-items:center;margin-left:22px;padding-left:22px;border-left:3px solid var(--gold)}
+.seal-hx{display:block;width:132px;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35)) drop-shadow(0 14px 24px rgba(0,0,0,.30))}
+.hero.has-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:-1;background:linear-gradient(180deg,rgba(0,44,89,0),#002C59)}
+.rain{background:#E3EAF2;padding:68px 0;border-top:1px solid rgba(0,44,89,.10);border-bottom:1px solid rgba(0,44,89,.14)}
+.rain h2::before{content:"";display:block;width:56px;height:5px;background:var(--gold);margin-bottom:18px}
+.rain .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.rain h2{font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.06;font-weight:900;color:var(--navy);max-width:15ch}
+.rain-sub{margin-top:16px;font-size:1.125rem;line-height:1.6;color:var(--muted);max-width:46ch}
+.rain-facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rain-facts li{display:flex;align-items:center;gap:14px;background:#fff;border-left:5px solid var(--gold);padding:18px 20px;font-weight:700;font-size:1.0625rem;line-height:1.35;color:var(--navy);box-shadow:var(--sh-2)}
+.rain-facts li .note{margin-left:auto}
+@media (max-width:860px){.rain{padding:44px 0}.rain .wrap{grid-template-columns:1fr;gap:26px}}
+.formcard.has-seal{position:relative}
+@media (min-width:901px){.formcard.has-seal{margin-right:40px}}
+.formcard.has-seal h2{padding-right:64px;text-wrap:balance}
+@media (max-width:720px){.formcard.has-seal h2{padding-right:72px}}
+.seal-fc{position:absolute;top:-64px;right:-44px;width:124px;height:auto;transform:rotate(10deg);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.30)) drop-shadow(0 14px 24px rgba(0,0,0,.28))}
+@media (max-width:720px){.seal-fc{width:92px;top:-34px;right:-10px}}
+.hx-checks{list-style:none;margin:30px auto 0;padding:0;display:grid;gap:12px;text-align:left;max-width:30em}
+.hx-checks li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-weight:700;font-size:clamp(1.0625rem,1.8vw,1.1875rem);line-height:1.35;color:#fff}
+.hx-checks li:first-child{font-size:clamp(1.125rem,2vw,1.3125rem)}
+.hx-checks svg{color:var(--gold);margin-top:2px}
+@media (max-width:720px){.hx-offer{flex-wrap:wrap;justify-content:center;margin-top:20px}.hx-low{flex:0 0 100%;flex-direction:row;justify-content:center;gap:.4em;border-right:0;padding:0;margin:0 0 12px}.hx-seal{margin-left:16px;padding-left:16px}.seal-hx{width:104px}}
+.hx .hx-sub{display:block;text-wrap:balance}
+.hx .hx-sub svg{display:inline-block;vertical-align:-4px;margin-right:10px}
+.hx + .lead-g{margin-inline:auto}
+@media (max-width:720px){
+.hero.has-bg{padding-top:36px}
+.hero-bg{top:-90px;height:730px;background-position:22% 30%}
+.hero-bg::after{background:linear-gradient(180deg,rgba(0,44,89,.62) 0%,rgba(0,44,89,.80) 40%,#002C59 82%)}
+.hx + .lead-g{width:auto;font-size:1rem;gap:14px;padding:12px 14px 12px 10px}
+.hx + .lead-g .seal-inline{width:78px}
+.hx-low{padding-right:14px;margin-right:12px}
+}
+.seal-inline{flex:none;width:118px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28)) drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+@media (max-width:720px){.seal-inline{width:96px}}
+.hero-media.noseal{margin-top:36px}
+.hero .lead-h2{margin-top:40px;font-size:clamp(1.5rem,3.2vw,2.125rem);line-height:1.1;color:#fff;max-width:20ch}
+.hero .lead-h2 + .sub{margin-top:12px}
+.offer-card{border-left:6px solid var(--gold);background:rgba(255,255,255,.06);padding:16px 18px}
+.offer-card .oc-h{font-weight:900;font-size:clamp(1.25rem,2.6vw,1.5rem);line-height:1.2;color:#fff;text-transform:uppercase;letter-spacing:-.005em}
+.offer-card .oc-t{margin-top:6px;font-weight:700;font-size:1.0625rem;color:var(--gold)}
+.offer-card .oc-d{margin-top:8px;font-size:.75rem;line-height:1.45;color:var(--band-muted)}
+
+/* ===== Photo slots ===== */
+.photo{aspect-ratio:4/3;background:var(--surface);border:1px dashed var(--rule);display:flex;align-items:flex-end;padding:14px;font-size:.8125rem;font-weight:600;color:var(--muted)}
+.hero .photo{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);color:var(--band-muted);aspect-ratio:16/9}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.has-img{padding:0;border:0;background:none;overflow:hidden}
+.photo.tall{aspect-ratio:4/5}
+.hero .photo.has-img{border:0}
+.cover-head.has-video{position:relative;overflow:hidden;padding:72px 0 68px}
+.cover-head .bgpan{position:absolute;top:0;bottom:0;left:0;width:140%;background-size:cover;background-position:center 55%;will-change:transform;animation:clemensPan 32s ease-in-out infinite alternate}
+@keyframes clemensPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(-28.57%,0,0)}}
+.cover-head.has-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,44,89,.92) 0%,rgba(0,44,89,.80) 55%,rgba(0,44,89,.62) 100%)}
+.cover-head.has-video .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.cover-head .bgpan{animation:none;transform:translate3d(-14%,0,0)}}
+.gallery .intro{margin-top:10px;color:var(--muted)}
+.ggrid{margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ggrid figure{margin:0;overflow:hidden;background:var(--surface)}
+.ggrid img{width:100%;height:100%;object-fit:cover;display:block}
+.ggrid .g0,.ggrid .g1{grid-column:span 3;aspect-ratio:3/2}
+.ggrid .g2,.ggrid .g3,.ggrid .g4{grid-column:span 2;aspect-ratio:4/3}
+.ggrid .g4 img{object-position:center 30%}
+@media (max-width:720px){.ggrid{grid-template-columns:1fr 1fr;gap:8px}.ggrid .g0{grid-column:span 2}.ggrid .g1,.ggrid .g2,.ggrid .g3,.ggrid .g4{grid-column:span 1;aspect-ratio:1/1}.ggrid .g1{grid-column:span 2;aspect-ratio:3/2}}
+
+/* ===== Form card ===== */
+.formcard{background:var(--card);color:var(--card-ink);padding:28px 24px;border-top:6px solid var(--gold)}
+.formcard h2{font-size:1.5rem;max-width:none}
+.formcard .lede{margin-top:6px;color:var(--muted);font-size:.9375rem}
+form{margin-top:18px;display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:340px){.row2{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;font-size:.875rem;margin-bottom:4px}
+.field input{width:100%;font:inherit;font-size:1rem;padding:12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:0}
+.field input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,184,28,.45)}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.field .err{display:none;color:var(--error);font-size:.8125rem;font-weight:600;margin-top:4px}
+.field input[aria-invalid="true"] + .err{display:block}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;font:inherit;font-weight:800;font-size:1.0625rem;padding:16px 20px;background:var(--gold);color:var(--navy);border:0;border-radius:0;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25}
+.btn:hover{filter:brightness(.96)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.consent{font-size:.75rem;line-height:1.5;color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;font-weight:600;cursor:pointer;line-height:1.4}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.consent a{color:inherit}
+.formmsg{padding:14px;font-size:.9375rem;font-weight:600}
+.formmsg.error{background:var(--error-bg);color:var(--error)}
+.formmsg.preview{border:2px dashed var(--gold)}
+.formmsg pre{margin:10px 0 0;max-height:260px;overflow:auto;font-size:.75rem;white-space:pre-wrap;word-break:break-word;font-weight:500}
+.done h2{font-size:1.5rem}
+.done ol{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}
+
+/* ===== Difference section ===== */
+.diff .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:900px){.diff .wrap{grid-template-columns:1fr;gap:28px}}
+.diff .intro{margin-top:14px;color:var(--muted)}
+.points{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0}
+.points li{padding:16px 0;border-top:1px solid var(--rule)}
+.points li:last-child{border-bottom:1px solid var(--rule)}
+.points strong{display:block;font-weight:700;margin-bottom:2px}
+.points span{color:var(--muted)}
+.leafx{margin-top:28px;background:var(--surface);padding:22px;border-left:6px solid var(--navy)}
+:root[data-theme="dark"] .leafx{border-left-color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .leafx{border-left-color:var(--gold)}}
+.leafx p{margin-top:6px;color:var(--muted)}
+.leafx-band{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:84px 0}
+.lxb-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%}
+.leafx-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,44,89,.96) 0%,rgba(0,44,89,.90) 48%,rgba(0,44,89,.72) 100%)}
+.leafx-band .wrap{position:relative;z-index:1}
+.lxb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (max-width:900px){.lxb-grid{grid-template-columns:1fr;gap:36px}.leafx-band{padding:60px 0}}
+.lxb-brand{display:flex;align-items:center;gap:18px}
+.lxb-logo{height:84px;width:auto;flex:none}
+@media (max-width:720px){.lxb-logo{height:64px}}
+.lxb-eyebrow{font-size:1.375rem;font-weight:800;letter-spacing:.16em;white-space:nowrap;line-height:1.25;text-transform:uppercase;color:var(--gold)}
+@media (max-width:720px){.lxb-eyebrow{font-size:1.0625rem;letter-spacing:.18em;white-space:normal}}
+.leafx-band h2{margin-top:18px;color:#fff;max-width:20ch}
+.lxb-lead{margin-top:14px;font-size:clamp(1.125rem,2.2vw,1.375rem);line-height:1.4;font-weight:700;color:var(--gold);max-width:40ch}
+.lxb-intro{margin-top:14px;color:#C3CFDC;max-width:56ch}
+.lxb-feats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+@media (max-width:560px){.lxb-feats{grid-template-columns:1fr}}
+.lxb-feats li{border-top:3px solid var(--gold);padding-top:12px}
+.lxb-feats strong{display:block;font-weight:800;color:#fff}
+.lxb-feats span{display:block;margin-top:4px;color:#C3CFDC;font-size:.9375rem;line-height:1.5}
+.btn.lxb-cta{margin-top:32px;width:auto;min-width:240px;border-radius:12px;text-transform:uppercase;font-weight:900;letter-spacing:.03em}
+@media (max-width:720px){.btn.lxb-cta{width:100%}}
+.lxb-head{grid-column:1/-1}
+.lxb-head h2{max-width:none}
+.lxb-head .lxb-lead{max-width:44ch}
+.lxb-grid{row-gap:32px}
+.lxb-body .lxb-intro{margin-top:0}
+.lxb-img{display:block;width:100%;height:auto;box-shadow:0 6px 12px rgba(0,0,0,.30),0 24px 48px rgba(0,0,0,.35)}
+.leafx-img{display:block;width:100%;height:auto;margin-top:18px;box-shadow:0 3px 6px rgba(0,28,56,.18),0 12px 24px rgba(0,28,56,.20)}
+
+/* ===== Signature: the follow-up timeline ===== */
+.band{background:var(--band);color:var(--band-ink)}
+.band h2{max-width:22ch}
+.band .intro{margin-top:14px;color:var(--band-muted);max-width:60ch}
+.timeline{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:1.6fr repeat(4,1fr);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;background:var(--gold)}
+.timeline li{position:relative;padding:40px 18px 0 0}
+.timeline li::before{content:"";position:absolute;top:0;left:0;width:25px;height:25px;background:var(--navy);border:3px solid var(--gold)}
+.timeline li:first-child::before{background:var(--gold)}
+.timeline .when{display:block;font-size:1.375rem;font-weight:800;letter-spacing:-0.01em}
+.timeline .what{display:block;margin-top:4px;color:var(--band-muted);font-size:.9375rem;line-height:1.45}
+@media (max-width:720px){
+  .timeline{grid-template-columns:1fr;margin-top:32px}
+  .timeline::before{left:11px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .timeline li{padding:0 0 24px 46px}
+  .timeline li:last-child{padding-bottom:0}
+}
+.guarantee{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
+@media (max-width:720px){.guarantee{grid-template-columns:1fr}}
+.band .timeline{grid-template-columns:1.35fr repeat(4,1fr);gap:16px;margin-top:56px}
+.band .timeline::before{top:32px;left:32px;right:32px;height:4px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold) 60%,rgba(255,184,28,.55) 100%)}
+.band .timeline li{padding:0;display:flex;flex-direction:column}
+.band .timeline li::before{content:none}
+.tl-mark{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;flex:none;background:#001E3D;border:3px solid var(--gold);color:var(--gold);box-shadow:0 0 0 6px var(--band),0 8px 18px rgba(0,0,0,.35)}
+.tl-mark small{font-size:.5625rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1;color:rgba(255,255,255,.8)}
+.tl-mark b{font-size:1.625rem;font-weight:900;line-height:1;margin-top:2px;letter-spacing:-.02em}
+.band .timeline li:first-child .tl-mark{background:var(--gold);color:var(--navy)}
+.tl-card{flex:1;display:block;margin-top:18px;padding:0 14px 0 0}
+
+.band .timeline .when{font-size:1.0625rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.band .timeline .what{margin-top:6px;font-size:.9375rem;line-height:1.45}
+@media (max-width:720px){
+.band .timeline{grid-template-columns:1fr;gap:0;margin-top:36px}
+.band .timeline::before{left:30px;right:auto;top:8px;bottom:40px;width:4px;height:auto;background:var(--gold)}
+.band .timeline li{display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:start;padding:0 0 16px}
+.band .timeline li:last-child{padding-bottom:0}
+.tl-mark{width:60px;height:60px}
+.tl-card{margin-top:0;padding-top:6px}
+}
+.band .wrap.has-seal{position:relative}
+.seal-g{position:absolute;top:-6px;right:0;width:176px;height:auto;transform:rotate(10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.30)) drop-shadow(0 14px 24px rgba(0,0,0,.28))}
+@media (max-width:720px){.seal-g{width:92px;top:-14px;right:4px}.band .wrap.has-seal h2{padding-right:96px}}
+.guarantee p{margin-top:8px;color:var(--band-muted);max-width:64ch}
+.band a{color:#fff}
+.textlink{font-weight:700;text-underline-offset:3px}
+
+/* ===== Reviews ===== */
+.reviews .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+@media (max-width:720px){.reviews .grid{grid-template-columns:1fr}}
+blockquote{margin:0;padding:24px;background:var(--surface);border-top:4px solid var(--navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) blockquote{border-top-color:var(--gold)}}
+:root[data-theme="dark"] blockquote{border-top-color:var(--gold)}
+blockquote p{font-size:1.0625rem}
+.stars{display:flex;gap:3px;margin-bottom:12px;color:var(--gold)}
+.stars svg{width:20px;height:20px;display:block}
+blockquote footer{margin-top:14px;font-weight:700;font-size:.9375rem}
+blockquote footer span{font-weight:500;color:var(--muted)}
+.reviews .more{margin-top:24px}
+
+/* ===== Estimate steps ===== */
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+@media (max-width:820px){.steps{grid-template-columns:1fr;gap:20px}}
+.steps li{counter-increment:s;border-top:3px solid var(--navy);padding-top:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .steps li{border-top-color:var(--gold)}}
+:root[data-theme="dark"] .steps li{border-top-color:var(--gold)}
+.steps li::before{content:counter(s);display:block;font-size:2rem;font-weight:800;line-height:1;margin-bottom:10px}
+.steps p{margin-top:6px;color:var(--muted)}
+.est-cta{margin-top:32px;max-width:360px}
+
+/* ===== FAQ ===== */
+.faq{background:var(--surface)}
+.faq .list{margin-top:24px;max-width:760px;border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-70%) rotate(45deg)}
+details[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+details .a{padding:0 0 20px;color:var(--muted);max-width:64ch}
+
+/* ===== Closing CTA + footer ===== */
+.close{background:var(--navy);color:#fff;text-align:left}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+@media (max-width:720px){.close .wrap{grid-template-columns:1fr}}
+.close p{margin-top:10px;color:var(--band-muted)}
+.close .btn{width:auto;min-width:280px}
+.foot{padding:32px 0 calc(32px + 76px);font-size:.875rem;color:var(--muted)}
+@media (min-width:721px){.foot{padding-bottom:32px}}
+.foot .wrap{display:grid;gap:10px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{color:var(--ink);font-weight:600}
+
+/* ===== Mobile sticky action bar ===== */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:1px;background:var(--navy);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 10px;font-weight:800;text-decoration:none;font-size:1rem}
+.mbar .m-call{color:#fff;background:var(--navy)}
+.mbar .m-est{color:var(--navy);background:var(--gold)}
+@media (max-width:720px){.mbar{display:flex}}
+.mbar.hide{display:none}
+
+
+/* ===== Guarantee-card look (fb-gutters) ===== */
+.look-guarantee h1,.look-guarantee h2{text-transform:uppercase;font-weight:900;letter-spacing:-0.01em}
+.look-guarantee .hero h1{max-width:18ch}
+.hero-media{position:relative;margin-top:84px}
+.hero-media .photo.has-img{aspect-ratio:3/2}
+@media (max-width:720px){.hero-media{margin-top:80px}}
+.hero-media .photo{margin-top:0}
+.seal{position:absolute;top:calc(25.5% - 172px);left:calc(86.7% - 86px);right:auto;width:172px;height:auto;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28)) drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+.hero-media.solo .seal{position:static;filter:none}
+@media (max-width:720px){.seal{width:126px;top:calc(25.5% - 126px);left:calc(86.7% - 63px)}}
+.cover-head{background:var(--navy);color:#fff;padding:56px 0 52px;border-top:1px solid rgba(255,255,255,.12)}
+.twotone{display:flex;flex-direction:column;gap:12px;max-width:none}
+.twotone .t1{font-size:clamp(2rem,5.4vw,3.5rem);font-weight:900;line-height:1.02;letter-spacing:-0.01em;color:#fff}
+.twotone .t2{font-size:clamp(.9rem,2.2vw,1.375rem);font-weight:800;letter-spacing:.24em;line-height:1.35;color:var(--gold)}
+.cover-body{padding:52px 0 64px}
+.cover-sub{font-size:clamp(1.375rem,3vw,1.75rem);font-weight:900;text-transform:uppercase;letter-spacing:-0.005em}
+.cover-body .intro{margin-top:8px;color:var(--muted)}
+.ocsteps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+@media (max-width:820px){.ocsteps{grid-template-columns:1fr;gap:28px}}
+.ocsteps .ico{position:relative;width:88px;height:88px;margin:0 0 18px 10px}
+.ocsteps .circ{width:88px;height:88px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.ocsteps .num{position:absolute;top:-8px;left:-12px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;font-size:1.0625rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ocsteps .circ{box-shadow:inset 0 0 0 2px var(--gold)}}
+:root[data-theme="dark"] .ocsteps .circ{box-shadow:inset 0 0 0 2px var(--gold)}
+.ocsteps h3{font-size:1.125rem;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.ocsteps p{margin-top:6px;color:var(--muted);max-width:34ch}
+.look-guarantee .close{position:relative;margin-top:0}
+.look-guarantee .faq{padding-bottom:88px}
+.look-guarantee .close::before{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23002C59%22%20d%3D%22M0%2C28%20L0%2C14%20L0%2C22.7%20L11.9%2C22.2%20L19.0%2C9.9%20L26.9%2C11.2%20L42.2%2C24.3%20L52.8%2C3.9%20L61.7%2C14.8%20L76.5%2C3.2%20L89.3%2C12.1%20L100.1%2C16.9%20L115.3%2C14.3%20L125.9%2C4.5%20L134.3%2C6.0%20L149.5%2C17.8%20L165.0%2C14.8%20L186.1%2C23.5%20L202.5%2C18.9%20L214.7%2C4.8%20L222.5%2C9.6%20L232.5%2C22.2%20L247.3%2C17.8%20L257.7%2C13.2%20L279.1%2C3.4%20L292.8%2C22.1%20L304.7%2C14.7%20L319.0%2C24.5%20L337.5%2C17.7%20L349.8%2C20.3%20L359.2%2C20.0%20L367.6%2C24.4%20L383.4%2C10.5%20L395.3%2C10.2%20L408.7%2C2.6%20L418.9%2C2.1%20L433.4%2C22.6%20L455.1%2C17.6%20L466.9%2C10.7%20L485.4%2C12.3%20L507.1%2C17.5%20L525.0%2C11.3%20L531.4%2C9.3%20L548.5%2C18.6%20L570.3%2C18.6%20L580.0%2C11.0%20L600.4%2C17.4%20L619.2%2C9.8%20L637.7%2C16.5%20L656.3%2C12.3%20L668.6%2C13.0%20L677.4%2C7.4%20L685.7%2C17.3%20L697.3%2C2.1%20L713.7%2C14.3%20L733.7%2C17.3%20L744.3%2C11.4%20L757.0%2C10.3%20L770.4%2C14.8%20L791.1%2C14.0%20L797.4%2C24.0%20L806.1%2C13.7%20L817.3%2C14.2%20L825.0%2C14.6%20L843.4%2C14.1%20L864.0%2C13.4%20L878.2%2C15.9%20L891.8%2C18.4%20L912.9%2C11.6%20L932.3%2C21.2%20L939.5%2C15.7%20L948.0%2C16.2%20L968.1%2C18.7%20L980.5%2C13.9%20L989.1%2C13.3%20L998.2%2C22.8%20L1011.2%2C9.2%20L1025.4%2C9.6%20L1047.0%2C23.9%20L1057.3%2C10.3%20L1076.4%2C7.5%20L1093.6%2C6.1%20L1100.8%2C18.4%20L1108.1%2C7.2%20L1119.5%2C14.5%20L1127.6%2C20.8%20L1134.4%2C11.0%20L1152.6%2C11.9%20L1164.1%2C23.7%20L1178.9%2C10.9%20L1186.6%2C17.2%20L1200%2C12%20L1200%2C28%20Z%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.look-guarantee .foot{background:var(--navy);color:var(--band-muted);border-top:1px solid rgba(255,255,255,.14)}
+.look-guarantee .foot a,.look-guarantee .foot strong{color:#fff !important}
+.script{font-family:"Kaushan Script","Brush Script MT",cursive;color:var(--gold);font-size:clamp(1.6rem,3.4vw,2.125rem);line-height:1.2;margin-bottom:6px}
+
+/* ===== Depth: soft, layered shadows ===== */
+:root{--sh-1:0 1px 2px rgba(0,28,56,.08),0 6px 16px rgba(0,28,56,.10);--sh-2:0 2px 4px rgba(0,28,56,.10),0 14px 32px rgba(0,28,56,.16);--sh-navy:0 3px 6px rgba(0,0,0,.20),0 18px 40px rgba(0,0,0,.30)}
+.formcard{box-shadow:var(--sh-navy)}
+.formcard{padding:22px 22px 18px}
+.formcard h2{font-size:1.375rem}
+.formcard .lede{margin-top:4px;font-size:.875rem;line-height:1.45}
+.formcard form{margin-top:14px;gap:12px}
+.formcard .field label{margin-bottom:3px;font-size:.8125rem}
+.formcard .field input{padding:10px 12px}
+.formcard .row2.r-ez{grid-template-columns:1.7fr 1fr}
+.formcard .consent{font-size:.6875rem;line-height:1.45}
+@media (max-width:340px){.formcard .row2.r-ez{grid-template-columns:1fr}}
+.hero .photo.has-img{box-shadow:var(--sh-navy)}
+.diff .photo.has-img{box-shadow:var(--sh-2)}
+blockquote{box-shadow:var(--sh-1)}
+.leafx{box-shadow:var(--sh-1)}
+.ggrid figure{box-shadow:var(--sh-1);transition:transform .25s ease,box-shadow .25s ease}
+.ggrid figure:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.ocsteps .circ{box-shadow:0 6px 14px rgba(0,44,89,.28)}
+.ocsteps .num{box-shadow:0 0 0 4px var(--bg),0 3px 8px rgba(0,0,0,.18)}
+.offer-card{box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.btn,.hdr-call{box-shadow:0 2px 4px rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.14)}
+.cover-head,.band{box-shadow:inset 0 10px 18px -12px rgba(0,0,0,.45)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh-1:0 1px 2px rgba(0,0,0,.30),0 6px 16px rgba(0,0,0,.30);--sh-2:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.40)}}
+@media (prefers-reduced-motion: reduce){.ggrid figure,.ggrid figure:hover{transition:none;transform:none}}
+
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   CLEMENS PAID ADS MICROSITE: SHARED TEMPLATE
+   Edit page settings here. One block per route. Nothing below CONFIG
+   needs to change to swap headlines, offers, photos, or phone numbers.
+   ===================================================================== */
+const CONFIG = {
+  global: {
+    preview: false,                // false in production: hides preview controls and review notes
+    formEndpoint: "/api/lead",     // server-side handler URL that posts to LeadPerfection; null = preview mode
+    formTimeoutMs: 15000,
+    mainPhoneForErrors: "765-741-8214", // shown only if a submission fails on a route with no tracking number
+    logoOnNavy: "/img/712a74c69f.png", // official gold logo (on navy), supplied by Clemens
+    logoOnWhite: "/img/c5e4597a73.png", // official navy logo (on white), supplied by Clemens
+    company: "Clemens Home Solutions",
+    address: "2222 S. Madison St., Muncie, IN 47302",
+    hours: "Mon to Thu 9 to 5, Fri 9 to 4",
+    links: {
+      home: "https://www.clemenshomesolutions.com/",
+      windows: "https://www.clemenshomesolutions.com/windows",
+      gutters: "https://www.clemenshomesolutions.com/gutters",
+      guarantee: "https://www.clemenshomesolutions.com/why-us/clemens-guarantee",
+      areas: "https://www.clemenshomesolutions.com/service-areas",
+      privacy: "https://www.clemenshomesolutions.com/privacy-policy",
+      terms: "https://www.clemenshomesolutions.com/terms-of-service"
+    },
+    consentVersion: "main-site-form-2026-11",
+    year: 2026
+  },
+
+  routes: {
+    "fb-windows": {
+      label: "FB Windows", channel: "Meta", service: "windows",
+      phone: "765-358-5775",
+      fallback: { utm_source: "facebook", utm_medium: "paid_social" },
+      lp: { source: "[AGREED SOURCE]", subpromoter: "[AGREED SUBPROMOTER]" },
+      offer: null,  // { headline, terms, endDate } once approved
+      heroPhoto: { src: null, alt: "Clemens crew installing a replacement window on an East Central Indiana home" },
+      h1: "Feel a draft by the window? You’re not imagining it.",
+      sub: "Drafty windows, sashes that fight you, and fog trapped between the panes make a home less comfortable every season. We’ll show you your options, give you a clear price, and let you decide."
+    },
+    "ppc-windows": {
+      label: "PPC Windows", channel: "Google Ads", service: "windows",
+      phone: "765-358-5835",
+      fallback: { utm_source: "google", utm_medium: "cpc" },
+      lp: { source: "[AGREED SOURCE]", subpromoter: "[AGREED SUBPROMOTER]" },
+      offer: null,
+      heroPhoto: { src: null, alt: "Replacement windows installed by Clemens on a home near Muncie" },
+      h1: "Replacement windows for East Central Indiana homes",
+      sub: "Clemens Home Solutions is a family-owned company in Muncie, installing replacement windows within about 50 miles since 1998. Request a free planning estimate for a clear plan and price."
+    },
+    "fb-gutters": {
+      label: "FB Gutters", channel: "Meta", service: "gutters",
+      look: "guarantee",
+      leafxBand: true, // LeafX gets its own full-width band with a photo behind it
+      leafxLogo: "/img/dbf3e85125.png", // official LeafX mark, gold X with white leaf (for dark backgrounds)
+      leafxHeadline: "Never Climb a Ladder Again!",
+      leafxLead: "Are you tired of climbing a ladder and frustrated that you have to dig out gutter sludge?",
+      processCopy: { title: "Your exact price in 3 simple steps", h1: "Pick a time that works for you", p1: "Fill out the form or call. We’ll reach out during business hours to book your free visit.", h2: "We measure everything", h3: "You get your exact price", p3: "Free, with no pressure to decide that day. Take the time you need, compare if you like, and decide when you’re ready.", btn: "Show me my price" },
+      closeCopy: { h: "Get your exact price on new gutters.", p: "One free visit. Most installs done in one day. Backed in writing for 15 years. No pressure.", btn: "Show me my price" },
+      formCopy: { h: "Get your exact price. Free. No pressure.", lede: "Most installs done in one day, backed in writing for 15 years.", btn: "Show me my price" },
+      heroLayout: "offer-first", heroBg: true, // offer headline leads, then CTA, guarantee line, and the "When it rains" message
+      heroCta: "Book a Consult Today!",
+      guaranteeLine: "Affordable seamless gutters, backed by our incredible 15‑Year Worry‑Free Guarantee.", // guarantee-card styling: seal, heavy uppercase headlines, torn-edge navy footer, script tagline
+      guaranteeSteps: true, // adds the "Your home is covered" / "One call does it all" section
+      factsOverride: [
+        ["Family-owned in Muncie since 1998", null],
+        ["Most installs finished in one day by expert craftsmen", "One-day installs: confirm current"],
+        ["100% satisfaction guaranteed", "Supported by the main-site guarantee: homeowner signs off on 100% satisfaction, and Clemens makes it right or refunds. Confirm wording."]
+      ],
+      phone: "765-358-7027",
+      fallback: { utm_source: "facebook", utm_medium: "paid_social" },
+      lp: { source: "[AGREED SOURCE]", subpromoter: "[AGREED SUBPROMOTER]" },
+      offer: { // carried over from the original fb-gutters page at Clemens' request
+        headline: "Never worry about clogged gutters again!",
+        terms: "Get NEW Gutters for as low as $2 a day!*",
+        hero: { eyebrow: "Muncie & East Central Indiana", pre: "Get", em: "NEW", post: "Gutters", low: ["For as", "low as"], price: "2", unit: ["a", "day!"] },
+        disclosure: "*Plan 1039. Subject to credit approval. Loan term is 103 months. Example for a $4,000 gutter project financed with no origination fee: fixed 9.99% APR, 103 monthly payments of $57.99 (about $1.91 a day). Loans that include an origination fee will have a higher APR. This example is an estimate only. Actual payment amounts and APR may vary.",
+        disclosureGeneral: "Payment example based on a $4,000 gutter project financed at 9.99% APR for 103 months with $0 down and approximately $58 in monthly payments. Daily payment is for illustrative purposes only. Actual payments are due monthly. Financing is subject to credit approval. Rates, terms, and availability may vary based on creditworthiness and are subject to change without notice. Clemens Home Solutions is not a lender or loan broker. Financing is offered through independent third-party financing partners. All financing is subject to the applicable lender’s approval, terms, and conditions.",
+        endDate: null
+      },
+      heroPhoto: { src: "/img/e5c1b2d01e.jpg", alt: "Four Clemens installers carrying one long run of seamless gutter across a homeowner’s yard" },
+      diffPhoto: { src: "/img/92ba41b20e.jpg", alt: "Clemens installer forming a seamless gutter on-site with the gutter machine in the trailer, next to a box of Hangfast hangers" },
+      gallery: [
+        { src: "/img/ac916880ac.jpg", alt: "Two Clemens installers on ladders hanging new gutters on a brick ranch home in the fall" },
+        { src: "/img/afbbfaefab.jpg", alt: "Clemens crew at the gutter trailer with a fresh gutter run on stands" },
+        { src: "/img/3ef1f96fb6.jpg", alt: "Two Clemens installers fastening a dark seamless gutter along a roofline" },
+        { src: "/img/c55b468b71.jpg", alt: "Clemens installer securing a new downspout to the side of a home" },
+        { src: "/img/fc6b23625d.jpg", alt: "Clemens installer on a ladder setting a new gutter on a brick home" }
+      ],
+      leafxImage: { src: "/img/76e9ac8ade.jpg", alt: "Side by side: a typical mesh gutter guard with leaves on top and a frog in the gutter, next to water flowing over the curved edge of Clemens LeafX into the gutter" },
+      coverPan: true, // slow left-right pan of the wide crew photo behind "Your home is covered"
+      h1: "When it rains, where does your water go?",
+      sub: "Overflowing gutters, sagging runs, and puddles near the foundation are worth a closer look while they’re still small. We’ll check your system and tell you plainly what it needs, and what it doesn’t."
+    },
+    "ppc-gutters": {
+      label: "PPC Gutters", channel: "Google Ads", service: "gutters",
+      phone: null, // Old number is deactivated. Add the new tested CallRail number here; call buttons appear automatically.
+      fallback: { utm_source: "google", utm_medium: "cpc" },
+      lp: { source: "[AGREED SOURCE]", subpromoter: "[AGREED SUBPROMOTER]" },
+      offer: null,
+      heroPhoto: { src: null, alt: "Seamless gutters being formed on-site by a Clemens crew" },
+      h1: "Seamless gutter installation in East Central Indiana",
+      sub: "Seamless gutters formed on-site to fit your roofline, heavy-duty hangers, and LeafX gutter protection. Family-owned in Muncie since 1998."
+    }
+  },
+
+  /* Service content shared by the Meta and Google page for each service */
+  services: {
+    windows: {
+      name: "Replacement windows", lpProduct: "Windows",
+      facts: [
+        ["Family-owned in Muncie since 1998", null],
+        ["15-year workmanship warranty, in writing", "15-year workmanship warranty: confirm current term"],
+        ["Free planning estimate, no pressure to decide", null]
+      ],
+      diffTitle: "The features that matter come standard.",
+      diffIntro: "Window quotes can get confusing when locks, coatings, and safety features are priced as extras. On a Clemens window, these come built in, so the price you see is for a fully equipped window.",
+      diffNote: "Standard features: confirm still standard on current product",
+      points: [
+        ["CleanGuard glass", "A low-maintenance surface that sheds water and buildup, so the outside stays cleaner between washes."],
+        ["Multi-point locking", "The sash locks at several contact points for a tighter, more secure close."],
+        ["Child-safety vent latches", "Limits how far the sash opens, for an extra measure of safety."],
+        ["Noise-reducing glass construction", "Insulated glass designed to dampen outside noise."],
+        ["Installed by trained Clemens crews", "Installers complete ongoing training and annual recertification, and every job ends with a walkthrough you sign off on."]
+      ],
+      photo: "Approved photo: completed Clemens window project, interior or exterior",
+      reviews: [
+        { text: "They are very honest and kept us well informed on the progress of the windows. The installers were very delightful and did a great job installing the windows. They kept the work area very clean and were respectful of our house.", name: "April R.", meta: "Window replacement" },
+        { text: "From start to finish Clemens was very professional, respectful, and timely. The crew of men who installed my windows were very kind, respectful, and professional. They did an excellent job and made sure I was satisfied before they left.", name: "Stephanie F.", meta: "Window replacement" }
+      ],
+      moreLink: ["Explore replacement window options", "windows"],
+      step2: "A Clemens consultant measures your windows, talks through what’s bothering you, and shows you styles and finishes so you can see them before you choose.",
+      faq: [
+        ["How much do replacement windows cost?", "It depends on how many windows you’re replacing and the styles, sizes, and finishes you choose. Your estimate is free and gives you an accurate price for your home, not a ballpark range.", null],
+        ["How does your window compare to triple-pane?", "Our double-pane system is engineered for thermal performance comparable to triple-pane through better sealing, glass construction, and low air leakage, without the triple-pane price.", "Triple-pane comparison: confirm against manufacturer documentation"],
+        ["What warranties come with my windows?", "Every installation has a 15-year workmanship warranty, and eligible window components carry a transferable, non-prorated manufacturer’s warranty. We also schedule check-in visits at years 1, 5, 10, and 15.", "Warranty terms: confirm components covered and whether ‘lifetime’ applies"],
+        ["Can I see the windows in person?", "Yes. Our showroom at 2222 S. Madison St. in Muncie has frame styles, interior finishes, and colors you can compare side by side.", null],
+        ["Do you offer financing?", "Yes. Payment plans are available to qualified homeowners through an approved lending partner. Mention it when we set your estimate and your consultant will come ready to walk through the options.", "Financing partner: confirm still active"],
+        ["Do you work in my area?", "We serve homes within about 50 miles of Muncie, including Anderson, Richmond, Noblesville, New Castle, Hartford City, and Gas City. Near the edge? Ask us. We look at those projects case by case.", null]
+      ]
+    },
+    gutters: {
+      name: "Seamless gutters", lpProduct: "Gutters",
+      facts: [
+        ["Family-owned in Muncie since 1998", null],
+        ["15-year workmanship warranty, in writing", "15-year workmanship warranty: confirm current term"],
+        ["Most installs finished in one day", "One-day installs: confirm current"]
+      ],
+      diffTitle: "Built for the way it rains here.",
+      diffIntro: "Gutters have one job: move water away from your home. We size and build the system around your roofline instead of whatever is quickest to install.",
+      diffNote: "Gutter specs: confirm gauge, supplier, and source of the 40% capacity figure",
+      points: [
+        ["6-inch seamless gutters for most homes", "Six-inch gutters carry about 40% more water than standard 5-inch, and each run is formed on-site to your exact measurements, so there are fewer seams to leak."],
+        [".032-gauge aluminum", "Heavier than the .027-gauge material that’s common in the industry, for a stronger system."],
+        ["Hangfast hangers on every job", "Reinforced hangers and corrosion-resistant fasteners help hold the right pitch and resist sagging under snow and ice."],
+        ["The right size, even if it’s smaller", "If a 5-inch system fits your roofline better, we’ll tell you."],
+        ["Fascia checked before anything goes up", "Old gutters can hide soft fascia boards. If repair is needed, we can handle it in the same project so your new gutters have something solid to hold."]
+      ],
+      leafx: { title: "Tired of climbing the ladder every fall?", text: "We’re the exclusive LeafX dealer in our area. Water gets in, leaves fall away, and it’s backed by the LeafX No-Clog Guarantee.", note: "LeafX: confirm dealer agreement and the guarantee term. leafx.com currently says clog-free for 20 years, not lifetime." },
+      photo: "Approved photo: completed Clemens seamless gutter or LeafX project",
+      reviews: [
+        { text: "I am very happy with my new gutters. No more leaking at the corners where my old gutters met. … I’ve never had a company stay in touch with me before the project was started like they did.", name: "Patricia W.", meta: "Seamless gutters" },
+        { text: "Clemens did a great job of replacing my gutters. Eric Logan was a great sales person, no high pressure, just information.", name: "Heather L.", meta: "Gutter replacement", note: "Names a team member: confirm he is still with Clemens" }
+      ],
+      moreLink: ["Learn about seamless gutter installation", "gutters"],
+      step2: "We check your current gutters, inspect the fascia behind them, and measure your roofline to choose the right size for your home.",
+      faq: [
+        ["How much does seamless gutter installation cost?", "It depends on the size of your home, the gutter profile, and whether any fascia needs repair. Your estimate is free and gives you an accurate price for your home.", null],
+        ["How long does installation take?", "Most gutter projects are finished in a single day. If fascia repair is part of the job, it may take a little longer, and we’ll tell you up front.", null],
+        ["What’s the difference between 5-inch and 6-inch gutters?", "Six-inch gutters carry about 40% more water than 5-inch, which helps during heavy Indiana storms. Some rooflines are a better fit for 5-inch, and we’ll recommend what works for yours.", null],
+        ["Will LeafX mean I never clean my gutters again?", "No gutter guard is maintenance-free forever. LeafX dramatically reduces how often you’ll need to clean, and it carries the manufacturer’s LeafX No-Clog Guarantee.", null],
+        ["What warranty comes with my gutters?", "Every installation has a 15-year workmanship warranty with scheduled check-in visits at years 1, 5, 10, and 15. LeafX carries its own No-Clog Guarantee from the manufacturer.", null],
+        ["Do you offer financing?", "Yes. Payment plans are available to qualified homeowners through an approved lending partner. Mention it when we set your estimate.", "Financing partner: confirm still active"],
+        ["Do you work in my area?", "We serve homes within about 50 miles of Muncie, including Anderson, Richmond, Noblesville, New Castle, Hartford City, Gas City, and Tipton. Near the edge? Ask us.", null]
+      ]
+    }
+  }
+};
+
+/* PPC Gutters mirrors FB Gutters exactly (copy, photos, badge, LeafX band, offer, layout).
+   Only the tracking settings stay its own: channel, phone (none until the new CallRail number is tested), source fallback, and LeadPerfection values. */
+CONFIG.routes["ppc-gutters"] = Object.assign({}, CONFIG.routes["fb-gutters"], {
+  label: "PPC Gutters",
+  channel: "Google Ads",
+  phone: null,
+  fallback: { utm_source: "google", utm_medium: "cpc" },
+  lp: CONFIG.routes["ppc-gutters"].lp
+});
+
+/* clemensgutters.com home page: same offer as FB Gutters, but it isn't ad traffic,
+   so it uses the main office number and doesn't credit visits to Facebook. */
+CONFIG.routes["home-gutters"] = Object.assign({}, CONFIG.routes["fb-gutters"], {
+  label: "Gutters Home Page",
+  channel: "Website",
+  phone: "765-741-8214",
+  fallback: { utm_source: "(direct)", utm_medium: "(none)" }
+});
+
+/* ===================== Template engine (no edits needed below) ===================== */
+const ROUTE_KEYS = ["fb-gutters","fb-windows","ppc-gutters","ppc-windows","home-gutters"]; // fb-gutters is the primary build
+const G = CONFIG.global;
+let notesOn = false;
+let homeownerView = false; // preview only: shows the page as it will look live, with placeholders and notes hidden
+const isPreview = () => G.preview && !homeownerView;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const telHref = p => "tel:+1" + p.replace(/\D/g,"");
+const note = n => n ? ` data-note="${esc(n)}"` : "";
+const ext = (href, text, cls="textlink") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+function routeFromLocation(){
+  const h = location.hash.slice(1);
+  if (ROUTE_KEYS.includes(h)) return h;
+  if (location.pathname === "/" || location.pathname === "/index.html") return "home-gutters";
+  const m = location.pathname.match(/(fb|ppc)-(windows|gutters)/);
+  return m ? m[0] : "fb-gutters";
+}
+
+/* ---------- Analytics ---------- */
+window.dataLayer = window.dataLayer || [];
+function track(event, data){ window.dataLayer.push(Object.assign({ event }, data || {})); }
+
+/* ---------- First-touch attribution ---------- */
+function readCookie(name){
+  try { const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; } catch(e){ return ""; }
+}
+function captureAttribution(routeKey){
+  const r = CONFIG.routes[routeKey];
+  const store = "clemens_ft_" + routeKey;
+  try { const saved = sessionStorage.getItem(store); if (saved) return JSON.parse(saved); } catch(e){}
+  const q = new URLSearchParams(location.search);
+  const keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","gbraid","wbraid","fbclid"];
+  const a = {};
+  keys.forEach(k => a[k] = q.get(k) || "");
+  a.source_fallback_used = false;
+  if (!a.utm_source || !a.utm_medium){
+    a.utm_source = a.utm_source || r.fallback.utm_source;
+    a.utm_medium = a.utm_medium || r.fallback.utm_medium;
+    a.source_fallback_used = true;
+  }
+  a.fbp = readCookie("_fbp");
+  a.fbc = readCookie("_fbc") || (a.fbclid ? `fb.1.${Date.now()}.${a.fbclid}` : "");
+  a.landing_url = location.href;
+  a.referrer = document.referrer || "";
+  try { sessionStorage.setItem(store, JSON.stringify(a)); } catch(e){}
+  return a;
+}
+const uuid = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+
+/* ---------- Render ---------- */
+const GUTTER_ART = `<svg class="gutter-art" viewBox="0 0 259 153" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seamless gutter with downspout"><defs><linearGradient id="ds" x1="0" x2="1"><stop offset="0" stop-color="#c3cbd6"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#d3d9e1"/></linearGradient></defs><polygon points="37.6,24.0 247.6,24.0 247.6,58.0 37.6,58.0" fill="#a7b2c0"/><polygon points="19.3,70.4 229.3,70.4 247.6,58.0 37.6,58.0" fill="#8e9aab"/><polygon points="226.5,38.3 224.0,43.5 224.0,54.0 225.6,58.0 228.3,59.6 229.3,62.4 229.3,70.4 247.6,58.0 247.6,24.0" fill="#bcc5d0"/><polygon points="37.6,24.0 247.6,24.0 246.6,24.7 36.6,24.7" fill="#cfd6df"/><polygon points="16.5,38.3 14.0,43.5 224.0,43.5 226.5,38.3" fill="#ffffff"/><polygon points="14.0,43.5 14.0,54.0 224.0,54.0 224.0,43.5" fill="#f4f6f9"/><polygon points="14.0,54.0 15.6,58.0 225.6,58.0 224.0,54.0" fill="#e3e8ee"/><polygon points="15.6,58.0 18.3,59.6 228.3,59.6 225.6,58.0" fill="#c9d1db"/><polygon points="18.3,59.6 19.3,62.4 229.3,62.4 228.3,59.6" fill="#dfe4ea"/><polygon points="19.3,62.4 19.3,70.4 229.3,70.4 229.3,62.4" fill="#eef1f5"/><line x1="14.0" y1="46.0" x2="224.0" y2="46.0" stroke="#fff" stroke-width="1.2" opacity=".9"/><line x1="55.2" y1="40.7" x2="76.9" y2="26.0" stroke="#6f7d90" stroke-width="2" stroke-linecap="round"/><line x1="120.2" y1="40.7" x2="141.9" y2="26.0" stroke="#6f7d90" stroke-width="2" stroke-linecap="round"/><line x1="185.2" y1="40.7" x2="206.9" y2="26.0" stroke="#6f7d90" stroke-width="2" stroke-linecap="round"/><rect x="195.1" y="61.8" width="17" height="70" fill="url(#ds)"/><line x1="195.1" y1="69.8" x2="212.1" y2="69.8" stroke="#b7c0cc" stroke-width="1"/><line x1="195.1" y1="121.80000000000001" x2="212.1" y2="121.80000000000001" stroke="#b7c0cc" stroke-width="1"/><path d="M195.1 131.8 L212.1 131.8 L204.1 149.8 L183.1 147.8 Z" fill="url(#ds)"/><path d="M195.1 131.8 L212.1 131.8" stroke="#b7c0cc" stroke-width="1"/><polygon points="16.5,38.3 14.0,43.5 14.0,54.0 15.6,58.0 18.3,59.6 19.3,62.4 19.3,70.4 37.6,58.0 37.6,24.0" fill="#d5dce4" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/></svg>`;
+const SEAL = `<img class="seal" src="/img/2d359e86e2.png" alt="Clemens 15-Year Worry-Free Guarantee" width="340" height="341">`;
+
+const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.5l2.94 6.06 6.66.92-4.85 4.66 1.18 6.62L12 17.6l-5.93 3.16 1.18-6.62L2.4 9.48l6.66-.92z"/></svg>`;
+const LEAFX_FEATS = [
+  ["Nose-forward design", "Water in. Leaves and debris out."],
+  ["Fits over most existing gutter systems", "No modifications needed."],
+  ["Secure attachment", "Locks to the front lip and flexes with the seasons."],
+  ["Custom-fit to your roof", "Bends to match your roofline."]
+];
+const phoneIcon = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2a9 9 0 0 0-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/></svg>`;
+const phoneIconOld = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>`;
+
+function render(){
+  const key = routeFromLocation();
+  const r = CONFIG.routes[key];
+  const s = CONFIG.services[r.service];
+  const L = G.links;
+  const phone = r.phone;
+  const consent = `By submitting, you agree Clemens Home Solutions may call or text this number, including by automated means. Consent isn’t required to buy. Msg &amp; data rates may apply. Reply STOP to opt out. ${ext(L.terms,"Terms","")} · ${ext(L.privacy,"Privacy","")}`;
+
+  document.title = `${s.name} | ${G.company} | Free Planning Estimate`;
+
+  const pv = G.preview ? `
+  <div class="pv" role="region" aria-label="Preview controls">
+    <div class="wrap">
+      <strong>Preview controls (not on the live page)</strong>
+      <nav aria-label="Preview pages">${ROUTE_KEYS.map(k => `<a href="#${k}"${k===key?' aria-current="page"':''}>${esc(CONFIG.routes[k].label)}</a>`).join("")}</nav>
+      <label><input type="checkbox" id="notesToggle"${notesOn?" checked":""}${homeownerView?" disabled":""}> Show review notes</label>
+      <label><input type="checkbox" id="viewToggle"${homeownerView?" checked":""}> Homeowner view</label>
+    </div>
+  </div>` : "";
+
+  const logo = G.logoOnNavy
+    ? `<a class="logo" href="${esc(L.home)}" target="_blank" rel="noopener"><img src="${G.logoOnNavy}" alt="${esc(G.company)}, People First. Excellence Always." width="344" height="216"></a>`
+    : (isPreview() ? `<a class="logo-slot" href="${esc(L.home)}" target="_blank" rel="noopener" aria-label="${esc(G.company)} main website">Official gold logo<br>asset goes here</a>` : `<span></span>`);
+
+  const offer = r.offer
+    ? `<div class="offer offer-card"${note("A stated payment ($2 a day) generally requires financing disclosures. Replace the bracketed line with lender-approved terms before launch.")}><p class="oc-h">${esc(r.offer.headline)}</p><p class="oc-t">${esc(r.offer.terms)}${r.offer.endDate ? ` Offer ends ${esc(r.offer.endDate)}.` : ""}</p>${r.offer.disclosure ? `<p class="oc-d">${esc(r.offer.disclosure)}</p>` : ""}</div>`
+    : (isPreview() && notesOn ? `<div class="offer slot">Campaign offer slot: approved headline, terms, and end date go here. Hidden on the live page until one is approved.</div>` : "");
+
+  const photo = (p, label, cls="photo") => p && p.src
+    ? `<div class="${cls} has-img"><img src="${p.src}" alt="${esc(p.alt)}" decoding="async"></div>`
+    : (isPreview() ? `<div class="${cls}" role="img" aria-label="${esc(label)}">${esc(label)}</div>` : "");
+
+  const formCard = `
+    <div class="formcard${r.offer && r.offer.hero && r.guaranteeLine ? " has-seal" : ""}" id="estimate">${r.offer && r.offer.hero && r.guaranteeLine ? SEAL.replace('class="seal"', 'class="seal-fc"') : ""}
+      <div id="formArea">
+        <h2>${esc((r.formCopy || {}).h || "Get your free estimate")}</h2>
+        <p class="lede">${esc((r.formCopy || {}).lede || "We’ll call or text to set a time that works for you.")}</p>
+        <form id="leadForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="full_name">Name</label><input id="full_name" name="full_name" autocomplete="name" required aria-describedby="e_name"><div class="err" id="e_name">Enter your name.</div></div>
+            <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e_phone"><div class="err" id="e_phone">Enter a 10-digit phone number.</div></div>
+          </div>
+          <div class="row2 r-ez">
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e_email"><div class="err" id="e_email">Enter an email address like name@example.com.</div></div>
+          <div class="field"><label for="zip">Zip Code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="e_zip"><div class="err" id="e_zip">Enter a 5-digit ZIP.</div></div>
+          </div>
+          <button class="btn" type="submit" id="submitBtn" data-label="${esc((r.formCopy || {}).btn || "Request my free estimate")}">${esc((r.formCopy || {}).btn || "Request my free estimate")}</button>
+          <p class="consent"${note("Consent wording copied from the main-site form: confirm approved")}>${consent}</p>
+          <div id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>`;
+
+  const look = r.look === "guarantee";
+  document.body.classList.toggle("look-guarantee", look);
+  const facts = (r.factsOverride || s.facts).map(([t,n]) => `<li${note(n)}>${esc(t)}</li>`).join("");
+  const points = s.points.map(([t,d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join("");
+  const lxBg = r.gallery && r.gallery[2] ? r.gallery[2].src : "";
+  const leafx = s.leafx ? `<div class="leafx"${note(s.leafx.note)}><h3>${esc(s.leafx.title)}</h3><p>${esc(s.leafx.text)}</p>${r.leafxImage ? `<img class="leafx-img" src="${r.leafxImage.src}" alt="${esc(r.leafxImage.alt)}" loading="lazy" decoding="async">` : ""}</div>` : "";
+  const reviews = s.reviews.map(v => `<blockquote${note(v.note || "Review copied from the main site: confirm the original is still public and was rated 5 stars")}><div class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</div><p>“${esc(v.text)}”</p><footer>${esc(v.name)} <span>${esc(v.meta)}</span></footer></blockquote>`).join("");
+  const faq = s.faq.map(([q,a,n]) => `<details${note(n)}><summary>${esc(q)}</summary><div class="a">${esc(a)}${q.startsWith("Do you work") ? ` ${ext(L.areas,"Check our service areas")}` : ""}</div></details>`).join("");
+
+  const callTop = `<div class="hdr-ctas${phone ? "" : " no-phone"}">${phone ? `<a class="hdr-call" href="${telHref(phone)}" data-call aria-label="Call today: ${esc(phone)}">${phoneIcon}<span class="hc-txt"><small>Call today</small>${esc(phone)}</span></a>` : `<a class="hdr-est" href="#estimate" data-est>Free estimate</a>`}</div>`;
+  const mbar = `<div class="mbar" id="mbar">${phone ? `<a class="m-call" href="${telHref(phone)}" data-call>${phoneIcon} Call</a>` : ""}<a class="m-est" href="#estimate" data-est>Free estimate</a></div>`;
+
+  document.getElementById("app").innerHTML = `
+  ${pv}
+  <header class="top"><div class="wrap">${logo}${callTop}</div></header>
+  <main>
+    <section class="hero${r.heroBg ? " has-bg" : ""}" aria-labelledby="h1">${r.heroBg && r.heroPhoto && r.heroPhoto.src ? `<div class="hero-bg" aria-hidden="true" style="background-image:url('${r.heroPhoto.src}')"></div>` : ""}
+      <div class="wrap">
+        <div>
+          ${r.heroLayout === "offer-first" && r.offer ? `
+          ${r.offer.hero ? (() => { const x = r.offer.hero; const star = r.offer.disclosure ? `<a class="fin-star" href="#financing-terms" aria-label="See important financing terms">*</a>` : ""; return `
+          <div class="hx"${note("A stated payment ($2 a day) needs lender-approved wording. Confirm with GreenSky before launch.")}>
+            <h1 id="h1" class="hx-h">
+              <span class="hx-l1">${esc(x.pre)} <em>${esc(x.em)}</em> ${esc(x.post)}</span>
+              <span class="hx-offer">
+                <span class="hx-low"><span>${esc(x.low[0])}</span><span>${esc(x.low[1])}</span></span>
+                <span class="hx-num"><span class="hx-cur">$</span>${esc(x.price)}</span>
+                <span class="hx-unit"><span>${esc(x.unit[0])}</span><span>${esc(x.unit[1])}${star}</span></span>
+              </span>
+            </h1>
+            <ul class="hx-checks">
+              <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg><span>${esc(r.offer.headline)}</span></li>
+              ${r.guaranteeLine ? `<li${note("Guarantee name approved. Confirm the word 'affordable' fits how pricing is presented.")}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg><span>${esc(r.guaranteeLine)}</span></li>` : ""}
+            </ul>
+          </div>`; })() : `
+          <div class="lead-offer"${note("A stated payment ($2 a day) generally requires financing disclosures. Replace the bracketed line with lender-approved terms before launch.")}>
+            <h1 id="h1" class="lead-h">${r.offer.disclosure && r.offer.terms.endsWith("*") ? `${esc(r.offer.terms.slice(0,-1))}<a class="fin-star" href="#financing-terms" aria-label="See important financing terms">*</a>` : esc(r.offer.terms)}</h1>
+            <p class="lead-t">${esc(r.offer.headline)}</p>
+            ${r.gutterArt ? GUTTER_ART : ""}
+          </div>`}
+          ${r.guaranteeLine && !(r.offer && r.offer.hero) ? `<p class="lead-g"${note("Guarantee name approved. Confirm the word 'affordable' fits how pricing is presented.")}>${SEAL.replace('class="seal"', 'class="seal-inline"')}<span>${esc(r.guaranteeLine)}</span></p>` : ""}
+          ${r.heroBg ? "" : `<h2 class="lead-h2">${esc(r.h1)}</h2>
+          <p class="sub">${esc(r.sub)}</p>
+          <ul class="facts">${facts}</ul>`}` : `
+          <h1 id="h1">${esc(r.h1)}</h1>
+          <p class="sub">${esc(r.sub)}</p>
+          <ul class="facts">${facts}</ul>
+          ${offer}`}
+          ${r.heroBg ? "" : look ? (() => { const ph = photo(r.heroPhoto, "Approved photo: " + r.heroPhoto.alt); return `<div class="hero-media${ph ? "" : " solo"}${r.heroLayout === "offer-first" ? " noseal" : ""}">${ph}${r.heroLayout === "offer-first" ? "" : SEAL}</div>`; })() : photo(r.heroPhoto, "Approved photo: " + r.heroPhoto.alt)}
+        </div>
+        ${formCard}
+      </div>
+    </section>
+${r.heroBg ? `
+    <section class="rain" aria-labelledby="rainH">
+      <div class="wrap">
+        <div class="rain-head">
+          <h2 id="rainH">${esc(r.h1)}</h2>
+          <p class="rain-sub">${esc(r.sub)}</p>
+        </div>
+        <ul class="rain-facts">${facts}</ul>
+      </div>
+    </section>` : ""}
+
+    <section class="diff" aria-labelledby="diffH">
+      <div class="wrap">
+        <div>
+          <h2 id="diffH">${esc(s.diffTitle)}</h2>
+          <p class="intro measure">${esc(s.diffIntro)}</p>
+          <ul class="points"${note(s.diffNote)}>${points}</ul>
+          ${r.leafxBand ? "" : leafx}
+        </div>
+        ${photo(r.diffPhoto || null, s.photo, r.diffPhoto ? "photo tall" : "photo")}
+      </div>
+    </section>
+
+
+    ${r.leafxBand && s.leafx ? `<section class="leafx-band" aria-labelledby="lxH">
+      <div class="lxb-bg" aria-hidden="true" style="background-image:url('${lxBg}')"></div>
+      <div class="wrap lxb-grid">
+        <div class="lxb-head">
+          <div class="lxb-brand">${r.leafxLogo ? `<img class="lxb-logo" src="${r.leafxLogo}" alt="LeafX">` : ""}<p class="lxb-eyebrow">LeafX gutter protection</p></div>
+          <h2 id="lxH">${esc(r.leafxHeadline || s.leafx.title)}</h2>
+          ${r.leafxLead ? `<p class="lxb-lead">${esc(r.leafxLead)}</p>` : ""}
+        </div>
+        <div class="lxb-body">
+          <p class="lxb-intro"${note(s.leafx.note)}>${esc(s.leafx.text)}</p>
+          <ul class="lxb-feats"${note("Feature details from leafx.com. Confirm with your LeafX rep.")}>${LEAFX_FEATS.map(f => `<li><strong>${esc(f[0])}</strong><span>${esc(f[1])}</span></li>`).join("")}</ul>
+          <a class="btn lxb-cta" href="#estimate" data-est data-leafx>Ask about LeafX</a>
+        </div>
+        ${r.leafxImage ? `<img class="lxb-img" src="${r.leafxImage.src}" alt="${esc(r.leafxImage.alt)}" loading="lazy" decoding="async">` : ""}
+      </div>
+    </section>` : ""}
+    ${r.guaranteeSteps ? `<section class="cover" aria-labelledby="covH">
+      <div class="cover-head${r.coverPan && r.gallery ? " has-video" : ""}">${r.coverPan && r.gallery ? `<div class="bgpan" aria-hidden="true" style="background-image:url('${r.gallery[0].src}')"></div>` : ""}<div class="wrap">
+        <h2 id="covH" class="twotone"><span class="t1">Your home is covered.</span><span class="t2">15-Year Worry-Free Guarantee</span></h2>
+      </div></div>
+      <div class="cover-body"><div class="wrap">
+        <h3 class="cover-sub">One call does it all</h3>
+        <p class="intro measure">If anything with your installation ever needs attention, here’s how it works.</p>
+        <ol class="ocsteps"${note("Step wording supplied from the guarantee card: confirm it matches the written guarantee")}>
+          <li><div class="ico"><span class="num">1</span><span class="circ"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span></div><h3>Call us</h3><p>Tell us what’s happening.</p></li>
+          <li><div class="ico"><span class="num">2</span><span class="circ"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></div><h3>We’ll take a look</h3><p>Our team will inspect the concern and determine what’s needed.</p></li>
+          <li><div class="ico"><span class="num">3</span><span class="circ"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg></span></div><h3>We’ll make it right</h3><p>We’ll repair defects caused by poor workmanship and replace defective materials covered under the manufacturer warranty.</p></li>
+        </ol>
+      </div></div>
+    </section>` : ""}
+    <section class="band" aria-labelledby="tlH">
+      <div class="wrap${look ? " has-seal" : ""}">${look ? SEAL.replace('class="seal"', 'class="seal-g"') : ""}
+        <h2 id="tlH">Installation day isn’t the last time you’ll see us.</h2>
+        <p class="intro"${note("Follow-up visit schedule and 15-year term: confirm scheduled on every job")}>Every installation carries a 15-year workmanship warranty, and we schedule check-in visits to see how everything is holding up. Catching something small early beats finding it after a storm.</p>
+        <ol class="timeline">
+          <li><span class="tl-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></span><span class="tl-card"><span class="when">Install day</span><span class="what">Final walkthrough. You and your installer sign off together before we call it done.</span></span></li>
+          <li><span class="tl-mark" aria-hidden="true"><small>Year</small><b>1</b></span><span class="tl-card"><span class="when">Year 1</span><span class="what">Check-in visit</span></span></li>
+          <li><span class="tl-mark" aria-hidden="true"><small>Year</small><b>5</b></span><span class="tl-card"><span class="when">Year 5</span><span class="what">Check-in visit</span></span></li>
+          <li><span class="tl-mark" aria-hidden="true"><small>Year</small><b>10</b></span><span class="tl-card"><span class="when">Year 10</span><span class="what">Check-in visit</span></span></li>
+          <li><span class="tl-mark" aria-hidden="true"><small>Year</small><b>15</b></span><span class="tl-card"><span class="when">Year 15</span><span class="what">Check-in visit at the end of your workmanship warranty</span></span></li>
+        </ol>
+        <div class="guarantee"${note("Name approved: 15-Year Worry-Free Guarantee. Confirm this wording; scope follows the main-site guarantee page, which still uses the older Clemens Guarantee name.")}>
+          <div>
+            <h3>The 15-Year Worry-Free Guarantee, in writing</h3>
+            <p>If a problem is caused by our installation, we come back and fix it at no cost to you. If we can’t fix it, we refund what you paid for the project. Product defects go through the manufacturer’s warranty, and a few reasonable exclusions apply, like storm damage and normal wear.</p>
+          </div>
+          ${ext(L.guarantee,"Read the full guarantee")}
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" aria-labelledby="rvH">
+      <div class="wrap">
+        <h2 id="rvH">What your neighbors say about us</h2>
+        <div class="grid">${reviews}</div>
+        <p class="more">Want the details on products and styles? ${ext(L[s.moreLink[1]], s.moreLink[0])}</p>
+      </div>
+    </section>
+
+    ${r.gallery ? `<section class="gallery" aria-labelledby="gaH">
+      <div class="wrap">
+        <h2 id="gaH">Real Clemens crews on the job</h2>
+        <p class="intro measure"${note("Confirm every photo on the page is a Clemens job and homeowners agreed to their homes being shown")}>Every photo on this page shows a Clemens crew at work. No stock photos.</p>
+        <div class="ggrid">${r.gallery.map((g,i) => `<figure class="g${i}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+      </div>
+    </section>` : ""}
+    <section class="process" aria-labelledby="stH">
+      <div class="wrap">
+        ${(() => { const P = Object.assign({ title: "What happens at your free planning estimate", h1: "You pick a time", p1: "Send the form or call. We’ll reach out during business hours to set a visit that works for you.", h2: "We look at the whole picture", p2: s.step2, h3: "You get a clear plan and price", p3: "No pressure to decide on the spot. Take the time you need, compare if you like, and decide when you’re ready.", btn: "Request a free planning estimate" }, r.processCopy || {}); return `
+        <h2 id="stH">${esc(P.title)}</h2>
+        <ol class="steps">
+          <li><h3>${esc(P.h1)}</h3><p${note("Add a response-time promise only if the team can keep it")}>${esc(P.p1)}</p></li>
+          <li><h3>${esc(P.h2)}</h3><p>${esc(P.p2)}</p></li>
+          <li><h3>${esc(P.h3)}</h3><p${r.processCopy ? note("“Exact price” assumes reps give a firm written price at the visit. Confirm before launch.") : ""}>${esc(P.p3)}</p></li>
+        </ol>
+        <div class="est-cta"><a class="btn" href="#estimate" data-est>${esc(P.btn)}</a></div>`; })()}
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="fqH">
+      <div class="wrap">
+        <h2 id="fqH">Questions homeowners ask</h2>
+        <div class="list">${faq}</div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="clH">
+      <div class="wrap">
+        <div>
+          <h2 id="clH">${esc((r.closeCopy || {}).h || `Ready for a clear plan for your ${r.service === "windows" ? "windows" : "gutters"}?`)}</h2>
+          <p>${esc((r.closeCopy || {}).p || "Free planning estimate. Honest answers. The decision stays yours.")}</p>
+        </div>
+        <a class="btn" href="#estimate" data-est>${esc((r.closeCopy || {}).btn || "Request a free planning estimate")}</a>
+      </div>
+    </section>
+  </main>
+
+  ${r.offer && r.offer.disclosure ? `<section class="fin-terms" id="financing-terms" aria-labelledby="finH"${note("Example recalculated from GreenSky's sample Plan 1039 (103 months, 9.99%) at $4,000 so it supports the $2-a-day headline. Not GreenSky-issued numbers: get the official example and approval from GreenSky before launch.")}>
+    <div class="wrap">
+      <h2 id="finH">Important financing terms</h2>
+      <p>${esc(r.offer.disclosure)}</p>
+      <p>${esc(r.offer.disclosureGeneral || "")}</p>
+      <p class="ehl-row"><svg class="ehl" viewBox="0 0 64 64" role="img" aria-label="Equal Housing Lender"><path d="M32 4 4 22v6h6v30h44V28h6v-6Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><rect x="20" y="33" width="24" height="5" fill="currentColor"/><rect x="20" y="43" width="24" height="5" fill="currentColor"/></svg><span>Equal Housing Lender</span></p>
+    </div>
+  </section>` : ""}
+  <footer class="foot">
+    <div class="wrap">
+      ${look ? `<p class="script">People First. Excellence Always.</p>` : ""}
+      ${G.logoOnWhite && !look ? `<picture><source srcset="${G.logoOnNavy}" media="(prefers-color-scheme: dark)"><img class="flogo" src="${G.logoOnWhite}" alt="${esc(G.company)}"></picture>` : ""}
+      <div><strong style="color:var(--ink)">${esc(G.company)}</strong>, ${esc(G.address)}${phone ? `. <a href="${telHref(phone)}" data-call>${esc(phone)}</a>` : ""}</div>
+      <div${note("Hours from main-site footer; legacy pages list Mon to Fri 9 to 5")}>Office hours: ${esc(G.hours)}</div>
+      <nav aria-label="Footer">${ext(L.home,"Main website","")}${ext(L.areas,"Service areas","")}${ext(L.privacy,"Privacy Policy","")}${ext(L.terms,"Terms of Service","")}</nav>
+      <div>© ${G.year} ${esc(G.company)}. All rights reserved.</div>
+    </div>
+  </footer>
+  ${mbar}`;
+
+  wire(key, r, s);
+}
+
+/* ---------- Behavior ---------- */
+function applyNotes(){
+  document.querySelectorAll(".note").forEach(n => n.remove());
+  if (!(isPreview() && notesOn)) return;
+  document.querySelectorAll("[data-note]").forEach(el => {
+    const n = document.createElement("span"); n.className = "note"; n.textContent = el.getAttribute("data-note");
+    (el.tagName === "DETAILS" ? el.querySelector("summary") : el).appendChild(n);
+  });
+}
+
+function wire(key, r, s){
+  const attribution = captureAttribution(key);
+  track("landing_view", { route: key, channel: r.channel, service: r.service, source_fallback_used: attribution.source_fallback_used });
+
+  const tog = document.getElementById("notesToggle");
+  if (tog) tog.addEventListener("change", e => { notesOn = e.target.checked; render(); });
+  const vt = document.getElementById("viewToggle");
+  if (vt) vt.addEventListener("change", e => { homeownerView = e.target.checked; render(); });
+  applyNotes();
+
+  document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", () => track("click_to_call", { route: key, channel: r.channel, service: r.service, phone: r.phone })));
+  document.querySelectorAll("[data-est]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("estimate").scrollIntoView({ block: "start" });
+    setTimeout(() => document.getElementById("full_name").focus({ preventScroll: true }), 350);
+  }));
+
+  // Hide the mobile bar while the form is on screen so it never covers fields
+  const mbar = document.getElementById("mbar");
+  const card = document.getElementById("estimate");
+  if ("IntersectionObserver" in window && mbar && card){
+    new IntersectionObserver(([en]) => mbar.classList.toggle("hide", en.isIntersecting), { threshold: 0.15 }).observe(card);
+  }
+
+  const form = document.getElementById("leadForm");
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+  let started = false, sending = false, done = false;
+  const F = n => document.getElementById(n);
+
+  form.addEventListener("input", () => { if (!started){ started = true; track("lead_form_start", { route: key }); } });
+  F("zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,5); });
+
+  const rules = {
+    full_name: v => v.trim().length > 0,
+    phone: v => { const d = v.replace(/\D/g,""); return d.length === 10 || (d.length === 11 && d[0] === "1"); },
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    zip: v => /^\d{5}$/.test(v.trim())
+  };
+  Object.keys(rules).forEach(n => F(n).addEventListener("blur", () => { if (F(n).value) F(n).setAttribute("aria-invalid", String(!rules[n](F(n).value))); }));
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (sending || done) return;
+    let firstBad = null;
+    Object.keys(rules).forEach(n => { const ok = rules[n](F(n).value); F(n).setAttribute("aria-invalid", String(!ok)); if (!ok && !firstBad) firstBad = F(n); });
+    if (firstBad){ firstBad.focus(); status.innerHTML = ""; return; }
+
+    const digits = F("phone").value.replace(/\D/g,"").slice(-10);
+    const payload = Object.assign({
+      full_name: F("full_name").value.trim().replace(/\s+/g," "),
+      first_name: F("full_name").value.trim().split(/\s+/)[0],
+      last_name: F("full_name").value.trim().split(/\s+/).slice(1).join(" "),
+      phone: digits,
+      email: F("email").value.trim(),
+      zip: F("zip").value.trim(),
+      service: s.lpProduct,
+      lp_source: r.lp.source,
+      lp_subpromoter: r.lp.subpromoter,
+      channel: r.channel,
+      landing_route: key,
+      submission_id: uuid(),
+      submitted_at: new Date().toISOString(),
+      consent_text: (() => { const c = form.querySelector(".consent").cloneNode(true); c.querySelectorAll(".note").forEach(n => n.remove()); return c.textContent.trim(); })(),
+      consent_version: G.consentVersion
+    }, attribution);
+
+    if (!G.formEndpoint && !G.preview){
+      console.error("CONFIG.global.formEndpoint is not set");
+      const fb = r.phone || G.mainPhoneForErrors;
+      status.innerHTML = `<div class="formmsg error">Your request didn’t go through. Please call us at <a href="${telHref(fb)}">${esc(fb)}</a>.</div>`;
+      return;
+    }
+    if (!G.formEndpoint && homeownerView){ showDone(payload, r, false); return; }
+    if (!G.formEndpoint){
+      status.innerHTML = `<div class="formmsg preview">Preview: this form isn’t connected yet, so nothing was sent and no conversion fired. This is what LeadPerfection would receive:<pre>${esc(JSON.stringify(payload, null, 2))}</pre><p style="margin-top:10px"><a href="#" id="seeDone">See the confirmation screen homeowners get after a successful submission</a></p></div>`;
+      document.getElementById("seeDone").addEventListener("click", ev => { ev.preventDefault(); showDone(payload, r, true); });
+      return;
+    }
+
+    sending = true; btn.disabled = true; btn.textContent = "Sending your request…"; status.innerHTML = "";
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), G.formTimeoutMs);
+    try {
+      const res = await fetch(G.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      done = true;
+      track("lead_form_submit_success", { route: key, channel: r.channel, service: r.service, event_id: payload.submission_id, transaction_id: payload.submission_id });
+      showDone(payload, r, false);
+    } catch(err){
+      clearTimeout(timer);
+      sending = false; btn.disabled = false; btn.textContent = btn.dataset.label || "Request my free estimate";
+      track("lead_form_submit_error", { route: key, reason: String(err && err.message || err) });
+      const fb = r.phone || G.mainPhoneForErrors;
+      status.innerHTML = `<div class="formmsg error">Your request didn’t go through. Check your connection and try again, or call us at <a href="${telHref(fb)}" ${r.phone ? "data-call" : ""}>${esc(fb)}</a>.</div>`;
+    }
+  });
+}
+
+function showDone(p, r, isPreview){
+  const phone = r.phone;
+  document.getElementById("formArea").innerHTML = `
+    <div class="done" tabindex="-1" id="doneMsg">
+      ${isPreview ? `<p class="slot" style="margin-bottom:14px">Preview of the confirmation screen. On the live page this appears only after LeadPerfection accepts the lead.</p>` : ""}
+      <h2>Thanks, ${esc(p.first_name)}. Your request is in.</h2>
+      <ol>
+        <li>Someone from our Muncie team will call or text you at ${esc(p.phone.replace(/(\d{3})(\d{3})(\d{4})/,"$1-$2-$3"))} during business hours to set your visit.</li>
+        <li>At the visit, we look at your home, answer your questions, and give you a clear plan and price.</li>
+        <li>You decide on your own schedule. No pressure.</li>
+      </ol>
+      ${phone ? `<p style="margin-top:14px">Rather talk now? Call <a href="${telHref(phone)}" data-call>${esc(phone)}</a>.</p>` : ""}
+    </div>`;
+  document.getElementById("doneMsg").focus();
+}
+
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+render();
+</script>
+<script>
+/* Meta Pixel: loads only when CLEMENS_PIXEL_ID is set. Mirrors page events to Meta. */
+(function(){
+  var id = window.CLEMENS_PIXEL_ID; if(!id) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id); fbq('track', 'PageView');
+  var dl = window.dataLayer = window.dataLayer || []; var push = dl.push.bind(dl);
+  dl.push = function(e){
+    try{
+      if(e && e.event === 'lead_form_submit_success') fbq('track','Lead',{content_name:e.route||'',content_category:e.service||''},{eventID:e.event_id});
+      if(e && e.event === 'click_to_call') fbq('track','Contact',{content_name:e.route||''});
+    }catch(err){}
+    return push(e);
+  };
+})();
+</script>
+
+</body>
+</html>
