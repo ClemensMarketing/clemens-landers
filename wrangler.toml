@@ -5,6 +5,10 @@ name = "clemens-landers"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
+# Free test address on <account>.workers.dev (keep on until the custom domain is live)
+workers_dev = true
+preview_urls = true
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
