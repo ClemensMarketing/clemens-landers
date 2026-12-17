@@ -518,8 +518,8 @@ const CONFIG = {
         headline: "Never worry about clogged gutters again!",
         terms: "Get NEW Gutters for as low as $2 a day!*",
         hero: { eyebrow: "Muncie & East Central Indiana", pre: "Get", em: "NEW", post: "Gutters", low: ["For as", "low as"], price: "2", unit: ["a", "day!"] },
-        disclosure: "*Plan 1039. Subject to credit approval. Loan term is 103 months. Example for a $4,000 gutter project financed with no origination fee: fixed 9.99% APR, 103 monthly payments of $57.99 (about $1.91 a day). Loans that include an origination fee will have a higher APR. This example is an estimate only. Actual payment amounts and APR may vary.",
-        disclosureGeneral: "Payment example based on a $4,000 gutter project financed at 9.99% APR for 103 months with $0 down and approximately $58 in monthly payments. Daily payment is for illustrative purposes only. Actual payments are due monthly. Financing is subject to credit approval. Rates, terms, and availability may vary based on creditworthiness and are subject to change without notice. Clemens Home Solutions is not a lender or loan broker. Financing is offered through independent third-party financing partners. All financing is subject to the applicable lender’s approval, terms, and conditions.",
+        disclosure: "*Payment example based on a $4,000 gutter project financed at 9.99% APR for 103 months with $0 down and approximately $58 in monthly payments. Daily payment is for illustrative purposes only. Actual payments are due monthly. Financing is subject to credit approval. Rates, terms, and availability may vary based on creditworthiness and are subject to change without notice. Clemens Home Solutions is not a lender or loan broker. Financing is offered through independent third-party financing partners. All financing is subject to the applicable lender’s approval, terms, and conditions.",
+        disclosureGeneral: "",
         endDate: null
       },
       heroPhoto: { src: "/img/e5c1b2d01e.jpg", alt: "Four Clemens installers carrying one long run of seamless gutter across a homeowner’s yard" },
@@ -932,11 +932,11 @@ ${r.heroBg ? `
     </section>
   </main>
 
-  ${r.offer && r.offer.disclosure ? `<section class="fin-terms" id="financing-terms" aria-labelledby="finH"${note("Example recalculated from GreenSky's sample Plan 1039 (103 months, 9.99%) at $4,000 so it supports the $2-a-day headline. Not GreenSky-issued numbers: get the official example and approval from GreenSky before launch.")}>
+  ${r.offer && r.offer.disclosure ? `<section class="fin-terms" id="financing-terms" aria-labelledby="finH"${note("Payment example: $4,000 at 9.99% APR for 103 months (about $58/month). Get the official example and approval from GreenSky before launch.")}>
     <div class="wrap">
       <h2 id="finH">Important financing terms</h2>
       <p>${esc(r.offer.disclosure)}</p>
-      <p>${esc(r.offer.disclosureGeneral || "")}</p>
+      ${r.offer.disclosureGeneral ? `<p>${esc(r.offer.disclosureGeneral)}</p>` : ""}
       <p class="ehl-row"><svg class="ehl" viewBox="0 0 64 64" role="img" aria-label="Equal Housing Lender"><path d="M32 4 4 22v6h6v30h44V28h6v-6Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><rect x="20" y="33" width="24" height="5" fill="currentColor"/><rect x="20" y="43" width="24" height="5" fill="currentColor"/></svg><span>Equal Housing Lender</span></p>
     </div>
   </section>` : ""}
