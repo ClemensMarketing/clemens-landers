@@ -23,11 +23,12 @@ not_found_handling = "404-page"
 [vars]
 # Verified inbox(es) that receive each lead, comma separated.
 # Each address must be verified in Cloudflare > Email Routing > Destination addresses.
-LEAD_TO = ""
+LEAD_TO = "estimate@clemenshomesolutions.com,david.evans@clemenshomesolutions.com"
 # Sender address on a domain that uses Cloudflare Email Routing (e.g. leads@clemensgutters.com).
-LEAD_FROM = ""
+LEAD_FROM = "leads@clemensgutters.com"
 
-# Turn this on once Email Routing is enabled on the sending domain
-# (remove the # at the start of the next two lines):
-# [[send_email]]
-# name = "LEADS_EMAIL"
+# Sends lead emails. Requires Email Routing on clemensgutters.com, with each
+# address in LEAD_TO verified under Email Routing > Destination addresses.
+[[send_email]]
+name = "LEADS_EMAIL"
+allowed_destination_addresses = ["estimate@clemenshomesolutions.com", "david.evans@clemenshomesolutions.com"]

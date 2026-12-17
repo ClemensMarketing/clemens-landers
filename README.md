@@ -24,7 +24,7 @@ If email isn't set up yet, the form tells the homeowner to call instead, so no l
 
 ## Still to set before launch
 
-- [ ] `LEAD_TO` and `LEAD_FROM` in `wrangler.toml`, then turn on the `send_email` block
+- [x] `LEAD_TO` (estimate@ and david.evans@clemenshomesolutions.com), `LEAD_FROM` (leads@clemensgutters.com) and the `send_email` block
 - [ ] Email Routing enabled on the sending domain, and each lead inbox verified
 - [x] Meta Pixel ID (1021476425375690) set in `window.CLEMENS_PIXEL_ID` near the top of the page
 - [x] Custom domain: clemensgutters.com (and www) via `routes` in wrangler.toml
