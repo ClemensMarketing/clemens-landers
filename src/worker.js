@@ -10,6 +10,12 @@
  */
 import { EmailMessage } from "cloudflare:email";
 
+// How each page is named in lead emails. Only the Facebook ad page says FB.
+const PAGES = {
+  "home-gutters": { label: "Clemens-Gutters", path: "/" },
+  "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/" },
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -51,9 +57,10 @@ async function handleLead(request, env, url) {
   }
 
   const route = clean(lead.landing_route, 40) || "unknown";
+  const page = PAGES[route] || { label: "Clemens-Gutters", path: "/" };
   const submittedAt = new Date().toLocaleString("en-US", { timeZone: "America/Indiana/Indianapolis" });
   const lines = [
-    `New lead from ${route} (${clean(lead.service, 40) || "landing page"})`,
+    `New ${page.label} lead`,
     "",
     `Name:   ${name}`,
     `Mobile: ${formatPhone(phone)}`,
@@ -61,7 +68,7 @@ async function handleLead(request, env, url) {
     `ZIP:    ${zip}`,
     "",
     `Submitted: ${submittedAt} (Eastern)`,
-    `Page: ${url.origin}/${route}/`,
+    `Page: ${url.origin}${page.path}`,
     "",
     "Source / campaign",
     `  utm_source:   ${clean(lead.utm_source, 100)}`,
@@ -82,7 +89,7 @@ async function handleLead(request, env, url) {
     "Consent shown at submission:",
     clean(lead.consent_text, 1000),
   ];
-  const subject = `New ${route} lead: ${name}, ${zip}`;
+  const subject = `New ${page.label} lead: ${name}, ${zip}`;
   const domain = env.LEAD_FROM.split("@")[1] || "localhost";
 
   try {
