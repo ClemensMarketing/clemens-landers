@@ -32,3 +32,7 @@ LEAD_FROM = "leads@clemensgutters.com"
 [[send_email]]
 name = "LEADS_EMAIL"
 allowed_destination_addresses = ["estimate@clemenshomesolutions.com", "david.evans@clemenshomesolutions.com"]
+
+# Keep request logs so form errors can be diagnosed (Workers & Pages > clemens-landers > Logs)
+[observability]
+enabled = true
