@@ -92,25 +92,32 @@ async function handleLead(request, env, url) {
   const subject = `New ${page.label} lead: ${name}, ${zip}`;
   const domain = env.LEAD_FROM.split("@")[1] || "localhost";
 
-  try {
-    for (const to of recipients) {
-      const raw = [
-        `From: Clemens Leads <${env.LEAD_FROM}>`,
-        `To: ${to}`,
-        email ? `Reply-To: ${email}` : null,
-        `Subject: ${headerSafe(subject)}`,
-        `Message-ID: <${crypto.randomUUID()}@${domain}>`,
-        `Date: ${new Date().toUTCString()}`,
-        "MIME-Version: 1.0",
-        "Content-Type: text/plain; charset=utf-8",
-        "Content-Transfer-Encoding: 8bit",
-        "",
-        lines.join("\r\n"),
-      ].filter((l) => l !== null).join("\r\n");
+  // Send to each inbox on its own. The lead counts as delivered if at least one
+  // inbox gets it; any inbox that fails (e.g. not verified yet) is logged.
+  let delivered = 0;
+  for (const to of recipients) {
+    const raw = [
+      `From: Clemens Leads <${env.LEAD_FROM}>`,
+      `To: ${to}`,
+      email ? `Reply-To: ${email}` : null,
+      `Subject: ${headerSafe(subject)}`,
+      `Message-ID: <${crypto.randomUUID()}@${domain}>`,
+      `Date: ${new Date().toUTCString()}`,
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=utf-8",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      lines.join("\r\n"),
+    ].filter((l) => l !== null).join("\r\n");
+    try {
       await env.LEADS_EMAIL.send(new EmailMessage(env.LEAD_FROM, to, raw));
+      delivered++;
+    } catch (err) {
+      console.error("Lead email failed for one inbox", { to, error: String(err) });
     }
-  } catch (err) {
-    console.error("Lead email failed", String(err));
+  }
+  if (delivered === 0) {
+    console.error("Lead email failed for every inbox", { route, zip });
     return json({ ok: false, error: "send_failed" }, 502);
   }
 
