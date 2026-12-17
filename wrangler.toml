@@ -9,6 +9,12 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = true
 
+# Live addresses (Cloudflare creates the DNS records and certificates)
+routes = [
+  { pattern = "clemensgutters.com", custom_domain = true },
+  { pattern = "www.clemensgutters.com", custom_domain = true },
+]
+
 [assets]
 directory = "./public"
 binding = "ASSETS"

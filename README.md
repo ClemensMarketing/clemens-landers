@@ -23,7 +23,7 @@ If email isn't set up yet, the form tells the homeowner to call instead, so no l
 - [ ] `LEAD_TO` and `LEAD_FROM` in `wrangler.toml`, then turn on the `send_email` block
 - [ ] Email Routing enabled on the sending domain, and each lead inbox verified
 - [x] Meta Pixel ID (1021476425375690) set in `window.CLEMENS_PIXEL_ID` near the top of the page
-- [ ] Custom domain (e.g. go.clemenshomesolutions.com) added in Cloudflare
+- [x] Custom domain: clemensgutters.com (and www) via `routes` in wrangler.toml
 - [ ] GreenSky approval of the "$2 a day" offer and financing disclosure
 - [ ] Remove `noindex` only if the pages should appear in search (not needed for ads)
 
