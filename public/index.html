@@ -979,7 +979,14 @@ function wire(key, r, s){
   document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", () => track("click_to_call", { route: key, channel: r.channel, service: r.service, phone: r.phone })));
   document.querySelectorAll("[data-est]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
-    document.getElementById("estimate").scrollIntoView({ block: "start" });
+    // Land so the whole form (and the seal on its corner) sits below the sticky header.
+    // On desktop the form shares the top section with the headline, so go to the very top.
+    const card = document.getElementById("estimate");
+    const hdr = document.querySelector(".top");
+    const hero = card.closest(".hero");
+    const sideBySide = hero && card.getBoundingClientRect().top - hero.getBoundingClientRect().top < 200;
+    const y = sideBySide ? 0 : card.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 56;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     setTimeout(() => document.getElementById("full_name").focus({ preventScroll: true }), 350);
   }));
 
