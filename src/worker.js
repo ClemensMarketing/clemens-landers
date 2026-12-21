@@ -176,6 +176,15 @@ async function postViaZapier(env, { lead, name, phone, email, zip, z, route, pag
   };
   // The Zap's addlead step sends a raw "a=1&b=2" string, so keep & and = out of every value.
   for (const k of Object.keys(payload)) payload[k] = String(payload[k] ?? "").replace(/&/g, " and ").replace(/=/g, "-");
+  // Ready-made LeadPerfection "addlead" body, so the Zap's Data box is a single field: {{lp_data}}
+  payload.lp_data = new URLSearchParams({
+    firstname: payload.firstname, lastname: payload.lastname, address1: "",
+    city: payload.city, state: payload.state, zip: payload.zip,
+    phone1: payload.phone1, phone2type: "0", phone3type: "0", email: payload.email,
+    productid: payload.productid, proddescr: payload.proddescr, LogNumber: payload.LogNumber,
+    sender: payload.sender, srs_id: payload.srs_id, waiver: "0",
+    notes: payload.notes, Comments: payload.notes,
+  }).toString();
   try {
     const res = await fetchWithTimeout(env.LP_ZAP_HOOK, {
       method: "POST",
