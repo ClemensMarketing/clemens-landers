@@ -226,6 +226,8 @@ form{margin-top:18px;display:grid;gap:14px}
 .chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
 .consent a{color:inherit}
 .formmsg{padding:14px;font-size:.9375rem;font-weight:600}
+.zipnote{padding:12px 14px;background:#FFF6E0;border-left:4px solid var(--gold);color:var(--navy);font-size:.875rem;line-height:1.45;font-weight:600}
+.zipnote a{color:var(--navy)}
 .formmsg.error{background:var(--error-bg);color:var(--error)}
 .formmsg.preview{border:2px dashed var(--gold)}
 .formmsg pre{margin:10px 0 0;max-height:260px;overflow:auto;font-size:.75rem;white-space:pre-wrap;word-break:break-word;font-weight:500}
@@ -752,6 +754,7 @@ function render(){
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e_email"><div class="err" id="e_email">Enter an email address like name@example.com.</div></div>
           <div class="field"><label for="zip">Zip Code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="e_zip"><div class="err" id="e_zip">Enter a 5-digit ZIP.</div></div>
           </div>
+          <div class="zipnote" id="zipNote" role="status" aria-live="polite" hidden></div>
           <button class="btn" type="submit" id="submitBtn" data-label="${esc((r.formCopy || {}).btn || "Request my free estimate")}">${esc((r.formCopy || {}).btn || "Request my free estimate")}</button>
           <p class="consent"${note("Consent wording copied from the main-site form: confirm approved")}>${consent}</p>
           <div id="formStatus" role="status" aria-live="polite"></div>
@@ -977,6 +980,30 @@ function wire(key, r, s){
   applyNotes();
 
   document.querySelectorAll("[data-call]").forEach(a => a.addEventListener("click", () => track("click_to_call", { route: key, channel: r.channel, service: r.service, phone: r.phone })));
+  // Service-area check: as soon as a 5-digit ZIP is entered, ask the server whether we serve it
+  const zipEl = document.getElementById("zip"), zipNote = document.getElementById("zipNote");
+  if (zipEl && zipNote && G.formEndpoint){
+    let lastZip = "";
+    const checkZip = async () => {
+      const z = zipEl.value.replace(/\D/g, "").slice(0, 5);
+      if (z.length !== 5){ zipNote.hidden = true; lastZip = ""; return; }
+      if (z === lastZip) return; lastZip = z;
+      try {
+        const a = await (await fetch("/api/zip?zip=" + z)).json();
+        if (zipEl.value.replace(/\D/g, "").slice(0, 5) !== z) return;
+        if (a && a.in_area === false){
+          const where = a.city ? `${esc(a.city)}, ${esc(a.state)} (${z})` : `ZIP ${z}`;
+          const ph = r.phone || G.mainPhoneForErrors;
+          zipNote.innerHTML = `Sorry, we’re not currently servicing ${where}. We serve homes within about 50 miles of Muncie. You can still send your request, or call <a href="${telHref(ph)}">${esc(ph)}</a>.`;
+          zipNote.hidden = false;
+          track("zip_out_of_area", { route: key, zip: z });
+        } else { zipNote.hidden = true; }
+      } catch(e){ zipNote.hidden = true; }
+    };
+    zipEl.addEventListener("input", checkZip);
+    zipEl.addEventListener("blur", checkZip);
+  }
+
   document.querySelectorAll("[data-est]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     // Land so the whole form (and the seal on its corner) sits below the sticky header.
@@ -1059,9 +1086,10 @@ function wire(key, r, s){
       const res = await fetch(G.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
       clearTimeout(timer);
       if (!res.ok) throw new Error("HTTP " + res.status);
+      const answer = await res.json().catch(() => ({}));
       done = true;
-      track("lead_form_submit_success", { route: key, channel: r.channel, service: r.service, event_id: payload.submission_id, transaction_id: payload.submission_id });
-      showDone(payload, r, false);
+      track("lead_form_submit_success", { route: key, channel: r.channel, service: r.service, event_id: payload.submission_id, transaction_id: payload.submission_id, in_area: answer.in_area !== false });
+      showDone(payload, r, false, answer);
     } catch(err){
       clearTimeout(timer);
       sending = false; btn.disabled = false; btn.textContent = btn.dataset.label || "Request my free estimate";
@@ -1072,8 +1100,19 @@ function wire(key, r, s){
   });
 }
 
-function showDone(p, r, isPreview){
+function showDone(p, r, isPreview, answer){
   const phone = r.phone;
+  if (answer && answer.in_area === false){
+    const where = answer.city ? `${esc(answer.city)}, ${esc(answer.state)}` : `ZIP ${esc(p.zip)}`;
+    document.getElementById("formArea").innerHTML = `
+    <div class="done" tabindex="-1" id="doneMsg">
+      <h2>Thanks, ${esc(p.first_name)}. We got your request.</h2>
+      <p style="margin-top:12px">${where} is outside the area we currently serve, within about 50 miles of our Muncie shop, so we may not be able to help. Our team will review your request and let you know either way.</p>
+      ${phone ? `<p style="margin-top:14px">Questions? Call <a href="${telHref(phone)}" data-call>${esc(phone)}</a>.</p>` : ""}
+    </div>`;
+    document.getElementById("doneMsg").focus();
+    return;
+  }
   document.getElementById("formArea").innerHTML = `
     <div class="done" tabindex="-1" id="doneMsg">
       ${isPreview ? `<p class="slot" style="margin-bottom:14px">Preview of the confirmation screen. On the live page this appears only after LeadPerfection accepts the lead.</p>` : ""}
@@ -1100,7 +1139,10 @@ render();
   var dl = window.dataLayer = window.dataLayer || []; var push = dl.push.bind(dl);
   dl.push = function(e){
     try{
-      if(e && e.event === 'lead_form_submit_success') fbq('track','Lead',{content_name:e.route||'',content_category:e.service||''},{eventID:e.event_id});
+      if(e && e.event === 'lead_form_submit_success'){
+        if(e.in_area === false) fbq('trackCustom','OutOfAreaLead',{content_name:e.route||''});
+        else fbq('track','Lead',{content_name:e.route||'',content_category:e.service||''},{eventID:e.event_id});
+      }
       if(e && e.event === 'click_to_call') fbq('track','Contact',{content_name:e.route||''});
     }catch(err){}
     return push(e);

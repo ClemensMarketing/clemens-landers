@@ -9,6 +9,7 @@
  *   silently losing the lead.
  */
 import { EmailMessage } from "cloudflare:email";
+import { zipInfo } from "./zipdata.js";
 
 // How each page is named in lead emails. Only the Facebook ad page says FB.
 const PAGES = {
@@ -19,6 +20,13 @@ const PAGES = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/zip") {
+      const zip = (url.searchParams.get("zip") || "").replace(/\D/g, "").slice(0, 5);
+      if (zip.length !== 5) return json({ ok: false, error: "bad_zip" }, 400);
+      const z = zipInfo(zip);
+      return json({ ok: true, zip, in_area: z.inArea, city: z.city, state: z.state });
+    }
 
     if (url.pathname === "/api/lead") {
       if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
@@ -57,15 +65,19 @@ async function handleLead(request, env, url) {
   }
 
   const route = clean(lead.landing_route, 40) || "unknown";
+  const z = zipInfo(zip);
+  const place = z.city ? `${z.city}, ${z.state}${z.county ? ` (${z.county} County)` : ""}` : "City/state not found for this ZIP";
+  const areaLine = z.inArea ? "IN SERVICE AREA" : "OUT OF SERVICE AREA";
   const page = PAGES[route] || { label: "Clemens-Gutters", path: "/" };
   const submittedAt = new Date().toLocaleString("en-US", { timeZone: "America/Indiana/Indianapolis" });
   const lines = [
-    `New ${page.label} lead`,
+    `New ${page.label} lead${z.inArea ? "" : "  ***OUT OF SERVICE AREA***"}`,
     "",
     `Name:   ${name}`,
     `Mobile: ${formatPhone(phone)}`,
     `Email:  ${email || "(not given)"}`,
-    `ZIP:    ${zip}`,
+    `ZIP:    ${zip}, ${place}`,
+    `Area:   ${areaLine}`,
     "",
     `Submitted: ${submittedAt} (Eastern)`,
     `Page: ${url.origin}${page.path}`,
@@ -89,7 +101,7 @@ async function handleLead(request, env, url) {
     "Consent shown at submission:",
     clean(lead.consent_text, 1000),
   ];
-  const subject = `New ${page.label} lead: ${name}, ${zip}`;
+  const subject = `${z.inArea ? "" : "[OUT OF AREA] "}New ${page.label} lead: ${name}, ${z.city ? `${z.city}, ${z.state} ` : ""}${zip}`;
   const domain = env.LEAD_FROM.split("@")[1] || "localhost";
 
   // Send to each inbox on its own. The lead counts as delivered if at least one
@@ -121,7 +133,7 @@ async function handleLead(request, env, url) {
     return json({ ok: false, error: "send_failed" }, 502);
   }
 
-  return json({ ok: true, id: clean(lead.submission_id, 80) });
+  return json({ ok: true, id: clean(lead.submission_id, 80), in_area: z.inArea, city: z.city, state: z.state });
 }
 
 function clean(v, max) {

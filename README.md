@@ -14,6 +14,16 @@ Every change pushed to `main` goes live automatically in about a minute.
 
 `public/index.html` is a copy of `public/fb-gutters/index.html`. Edit the FB page, then copy it over the home page so they stay identical (the page picks its phone number and tracking from its address).
 
+## Service area
+
+`data/service-zips.txt` lists every ZIP code Clemens serves (257 ZIPs, Indiana and Ohio).
+When a homeowner types a ZIP outside that list, the form tells them we don't currently service
+that area (they can still send the request). Lead emails show the ZIP's city, state and county,
+and say IN or OUT OF SERVICE AREA; out-of-area emails start with [OUT OF AREA].
+Out-of-area submissions are sent to Meta as `OutOfAreaLead`, not `Lead`, so ads optimize for real leads.
+
+To change the area, edit `data/service-zips.txt` and ask Claude to rebuild `src/zipdata.js`.
+
 ## How leads work
 
 1. The homeowner submits the form.
