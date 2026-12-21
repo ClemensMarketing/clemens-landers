@@ -13,8 +13,8 @@ import { zipInfo } from "./zipdata.js";
 
 // How each page is named in lead emails. Only the Facebook ad page says FB.
 const PAGES = {
-  "home-gutters": { label: "Clemens-Gutters", path: "/", lpSender: "ClemensGutters.com Lander", lpSrsVar: "LP_SRS_HOME" },
-  "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/", lpSender: "Facebook Gutter Leads", lpSrsVar: "LP_SRS_FB" },
+  "home-gutters": { label: "Clemens-Gutters", path: "/", lpSender: "ClemensGutters.com Lander", lpSource: "", lpSubsource: "", lpSrsVar: "LP_SRS_HOME" },
+  "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/", lpSender: "Facebook Gutter Leads", lpSource: "Internet", lpSubsource: "Facebook - Gutters", lpSrsVar: "LP_SRS_FB" },
 };
 
 export default {
@@ -95,9 +95,10 @@ async function handleLead(request, env, url) {
     `  gclid:        ${clean(lead.gclid, 300) ? "yes" : "no"}`,
     "",
     "LeadPerfection",
-    `  Source:      ${clean(lead.lp_source, 100)}`,
-    `  Subpromoter: ${clean(lead.lp_subpromoter, 100)}`,
-    `  Product:     ${clean(lead.service, 100)}`,
+    `  Source:      ${page.lpSource || "(not set yet)"}`,
+    `  Subsource:   ${page.lpSubsource || "(not set yet)"}`,
+    `  Sender:      ${page.lpSender}`,
+    `  Product:     Gtr (Gutters)`,
     "",
     `LeadPerfection: ${lp.status}`,
     "",
