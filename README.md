@@ -24,6 +24,14 @@ Out-of-area submissions are sent to Meta as `OutOfAreaLead`, not `Lead`, so ads 
 
 To change the area, edit `data/service-zips.txt` and ask Claude to rebuild `src/zipdata.js`.
 
+## LeadPerfection
+
+Each lead is also posted to LeadPerfection (`lppost.leadperfection.com/U6tya/addlead`, product `Gtr`).
+Sender and source: **Facebook Gutter Leads** (/fb-gutters/) or **ClemensGutters.com Lander** (home page).
+The login is stored only in Cloudflare as encrypted secrets: `LP_USERNAME`, `LP_PASSWORD`, `LP_APPKEY`.
+Source IDs are `LP_SRS_FB` and `LP_SRS_HOME` in `wrangler.toml`. Until all of these are set, leads are emailed only.
+Every lead email has a `LeadPerfection:` line saying whether it was sent; if it says FAILED, enter the lead by hand.
+
 ## How leads work
 
 1. The homeowner submits the form.

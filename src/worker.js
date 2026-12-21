@@ -13,8 +13,8 @@ import { zipInfo } from "./zipdata.js";
 
 // How each page is named in lead emails. Only the Facebook ad page says FB.
 const PAGES = {
-  "home-gutters": { label: "Clemens-Gutters", path: "/" },
-  "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/" },
+  "home-gutters": { label: "Clemens-Gutters", path: "/", lpSender: "ClemensGutters.com Lander", lpSrsVar: "LP_SRS_HOME" },
+  "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/", lpSender: "Facebook Gutter Leads", lpSrsVar: "LP_SRS_FB" },
 };
 
 export default {
@@ -70,6 +70,9 @@ async function handleLead(request, env, url) {
   const areaLine = z.inArea ? "IN SERVICE AREA" : "OUT OF SERVICE AREA";
   const page = PAGES[route] || { label: "Clemens-Gutters", path: "/" };
   const submittedAt = new Date().toLocaleString("en-US", { timeZone: "America/Indiana/Indianapolis" });
+  // Send the lead to LeadPerfection (skipped until the login and source IDs are set in Cloudflare)
+  const lp = await postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page });
+
   const lines = [
     `New ${page.label} lead${z.inArea ? "" : "  ***OUT OF SERVICE AREA***"}`,
     "",
@@ -95,6 +98,8 @@ async function handleLead(request, env, url) {
     `  Source:      ${clean(lead.lp_source, 100)}`,
     `  Subpromoter: ${clean(lead.lp_subpromoter, 100)}`,
     `  Product:     ${clean(lead.service, 100)}`,
+    "",
+    `LeadPerfection: ${lp.status}`,
     "",
     `Submission ID: ${clean(lead.submission_id, 80)}`,
     "",
@@ -134,6 +139,85 @@ async function handleLead(request, env, url) {
   }
 
   return json({ ok: true, id: clean(lead.submission_id, 80), in_area: z.inArea, city: z.city, state: z.state });
+}
+
+async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page }) {
+  const srs = env[page.lpSrsVar];
+  if (!env.LP_USERNAME || !env.LP_PASSWORD || !env.LP_APPKEY || !env.LP_CLIENTID) return { ok: false, status: "not connected yet (login not set in Cloudflare)" };
+  if (!srs) return { ok: false, status: `not sent: ${page.lpSrsVar} (source ID) not set` };
+  try {
+    // 1. Get a token
+    const tokenRes = await fetchWithTimeout(`https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
+      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME, password: env.LP_PASSWORD, clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY }),
+    });
+    const tokenText = await tokenRes.text();
+    let token = "";
+    try { token = JSON.parse(tokenText).access_token || ""; } catch {}
+    if (!tokenRes.ok || !token) {
+      console.error("LeadPerfection token failed", { status: tokenRes.status, body: tokenText.slice(0, 300) });
+      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}). Enter this lead by hand.` };
+    }
+
+    // 2. Add the lead
+    const parts = name.split(/\s+/);
+    const first = parts.shift() || name;
+    const last = parts.join(" ") || "-";
+    const notes = ascii([
+      `${page.lpSender}.`,
+      z.inArea ? "In service area." : "OUT OF SERVICE AREA.",
+      `Page: ${page.path}`,
+      lead.utm_campaign ? `Campaign: ${clean(lead.utm_campaign, 120)}` : "",
+      lead.utm_content ? `Ad: ${clean(lead.utm_content, 120)}` : "",
+      "Requested a free estimate (exact price) on new gutters.",
+    ].filter(Boolean).join(" "));
+    const body = new URLSearchParams({
+      firstname: ascii(first), lastname: ascii(last),
+      address1: "", address2: "",
+      city: ascii(z.city), state: z.state, zip,
+      phone1: phone.slice(-10), phone2type: "0", phone3type: "0",
+      email,
+      productid: "Gtr", proddescr: "Gutters",
+      LogNumber: clean(lead.submission_id, 60),
+      sender: page.lpSender,
+      pro_id: "",
+      srs_id: String(srs),
+      waiver: "0",
+      notes, Comments: notes,
+    });
+    const addRes = await fetchWithTimeout(`https://lppost.leadperfection.com/${env.LP_CLIENTID}/addlead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", Authorization: `Bearer ${token}` },
+      body,
+    });
+    const addText = await addRes.text();
+    console.log("LeadPerfection addlead", { route, status: addRes.status, body: addText.slice(0, 300) });
+    if (!addRes.ok) return { ok: false, status: `FAILED (HTTP ${addRes.status}): ${ascii(addText).slice(0, 160)}. Enter this lead by hand.` };
+    return { ok: true, status: `sent (source: ${page.lpSender}, srs_id ${srs}). Response: ${ascii(addText).slice(0, 120)}` };
+  } catch (err) {
+    console.error("LeadPerfection error", String(err));
+    return { ok: false, status: "FAILED (no response from LeadPerfection). Enter this lead by hand." };
+  }
+}
+
+async function fetchWithTimeout(url, opts, ms = 8000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { ...opts, signal: ctl.signal }); } finally { clearTimeout(t); }
+}
+
+// LeadPerfection wants plain text: straighten quotes/dashes, drop other special characters
+function ascii(v) {
+  return String(v ?? "")
+    .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[\u00A0\u2007\u202F]/g, " ")
+    .replace(/[^\x20-\x7E]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function clean(v, max) {
