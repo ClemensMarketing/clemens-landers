@@ -33,7 +33,7 @@ LEAD_FROM = "leads@clemensgutters.com"
 LP_CLIENTID = "U6tya"
 # Source IDs (srs_id) from LeadPerfection for each page. Leave blank until known.
 LP_SRS_FB = "169"  # Internet > Facebook - Gutters (/fb-gutters/)
-LP_SRS_HOME = ""   # ClemensGutters.com Lander (home page)
+LP_SRS_HOME = "169"  # Internet > Facebook - Gutters (home page also gets Facebook traffic)
 
 # Sends lead emails. Requires Email Routing on clemensgutters.com, with each
 # address in LEAD_TO verified under Email Routing > Destination addresses.
