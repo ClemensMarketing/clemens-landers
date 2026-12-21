@@ -18,7 +18,7 @@ const PAGES = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/zip") {
@@ -30,14 +30,14 @@ export default {
 
     if (url.pathname === "/api/lead") {
       if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
-      return handleLead(request, env, url);
+      return handleLead(request, env, url, ctx);
     }
 
     return env.ASSETS.fetch(request);
   },
 };
 
-async function handleLead(request, env, url) {
+async function handleLead(request, env, url, ctx) {
   let lead;
   try {
     lead = await request.json();
@@ -70,74 +70,79 @@ async function handleLead(request, env, url) {
   const areaLine = z.inArea ? "IN SERVICE AREA" : "OUT OF SERVICE AREA";
   const page = PAGES[route] || { label: "Clemens-Gutters", path: "/" };
   const submittedAt = new Date().toLocaleString("en-US", { timeZone: "America/Indiana/Indianapolis" });
-  // Send the lead to LeadPerfection (skipped until the login and source IDs are set in Cloudflare)
-  const lp = await postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page });
+  // Answer the homeowner right away; LeadPerfection and the emails finish in the background.
+  const deliver = async () => {
+    // Send the lead to LeadPerfection (skipped until the login and source IDs are set in Cloudflare)
+    const lp = await postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page });
 
-  const lines = [
-    `New ${page.label} lead${z.inArea ? "" : "  ***OUT OF SERVICE AREA***"}`,
-    "",
-    `Name:   ${name}`,
-    `Mobile: ${formatPhone(phone)}`,
-    `Email:  ${email || "(not given)"}`,
-    `ZIP:    ${zip}, ${place}`,
-    `Area:   ${areaLine}`,
-    "",
-    `Submitted: ${submittedAt} (Eastern)`,
-    `Page: ${url.origin}${page.path}`,
-    "",
-    "Source / campaign",
-    `  utm_source:   ${clean(lead.utm_source, 100)}`,
-    `  utm_medium:   ${clean(lead.utm_medium, 100)}`,
-    `  utm_campaign: ${clean(lead.utm_campaign, 200)}`,
-    `  utm_content:  ${clean(lead.utm_content, 200)}`,
-    `  utm_term:     ${clean(lead.utm_term, 200)}`,
-    `  fbclid:       ${clean(lead.fbclid, 300) ? "yes" : "no"}`,
-    `  gclid:        ${clean(lead.gclid, 300) ? "yes" : "no"}`,
-    "",
-    "LeadPerfection",
-    `  Source:      ${page.lpSource || "(not set yet)"}`,
-    `  Subsource:   ${page.lpSubsource || "(not set yet)"}`,
-    `  Sender:      ${page.lpSender}`,
-    `  Product:     Gtr (Gutters)`,
-    "",
-    `LeadPerfection: ${lp.status}`,
-    "",
-    `Submission ID: ${clean(lead.submission_id, 80)}`,
-    "",
-    "Consent shown at submission:",
-    clean(lead.consent_text, 1000),
-  ];
-  const subject = `${z.inArea ? "" : "[OUT OF AREA] "}New ${page.label} lead: ${name}, ${z.city ? `${z.city}, ${z.state} ` : ""}${zip}`;
-  const domain = env.LEAD_FROM.split("@")[1] || "localhost";
-
-  // Send to each inbox on its own. The lead counts as delivered if at least one
-  // inbox gets it; any inbox that fails (e.g. not verified yet) is logged.
-  let delivered = 0;
-  for (const to of recipients) {
-    const raw = [
-      `From: Clemens Leads <${env.LEAD_FROM}>`,
-      `To: ${to}`,
-      email ? `Reply-To: ${email}` : null,
-      `Subject: ${headerSafe(subject)}`,
-      `Message-ID: <${crypto.randomUUID()}@${domain}>`,
-      `Date: ${new Date().toUTCString()}`,
-      "MIME-Version: 1.0",
-      "Content-Type: text/plain; charset=utf-8",
-      "Content-Transfer-Encoding: 8bit",
+    const lines = [
+      `New ${page.label} lead${z.inArea ? "" : "  ***OUT OF SERVICE AREA***"}`,
       "",
-      lines.join("\r\n"),
-    ].filter((l) => l !== null).join("\r\n");
-    try {
-      await env.LEADS_EMAIL.send(new EmailMessage(env.LEAD_FROM, to, raw));
-      delivered++;
-    } catch (err) {
-      console.error("Lead email failed for one inbox", { to, error: String(err) });
+      `Name:   ${name}`,
+      `Mobile: ${formatPhone(phone)}`,
+      `Email:  ${email || "(not given)"}`,
+      `ZIP:    ${zip}, ${place}`,
+      `Area:   ${areaLine}`,
+      "",
+      `Submitted: ${submittedAt} (Eastern)`,
+      `Page: ${url.origin}${page.path}`,
+      "",
+      "Source / campaign",
+      `  utm_source:   ${clean(lead.utm_source, 100)}`,
+      `  utm_medium:   ${clean(lead.utm_medium, 100)}`,
+      `  utm_campaign: ${clean(lead.utm_campaign, 200)}`,
+      `  utm_content:  ${clean(lead.utm_content, 200)}`,
+      `  utm_term:     ${clean(lead.utm_term, 200)}`,
+      `  fbclid:       ${clean(lead.fbclid, 300) ? "yes" : "no"}`,
+      `  gclid:        ${clean(lead.gclid, 300) ? "yes" : "no"}`,
+      "",
+      "LeadPerfection",
+      `  Source:      ${page.lpSource || "(not set yet)"}`,
+      `  Subsource:   ${page.lpSubsource || "(not set yet)"}`,
+      `  Sender:      ${page.lpSender}`,
+      `  Product:     Gtr (Gutters)`,
+      "",
+      `LeadPerfection: ${lp.status}`,
+      "",
+      `Submission ID: ${clean(lead.submission_id, 80)}`,
+      "",
+      "Consent shown at submission:",
+      clean(lead.consent_text, 1000),
+    ];
+    const subject = `${z.inArea ? "" : "[OUT OF AREA] "}New ${page.label} lead: ${name}, ${z.city ? `${z.city}, ${z.state} ` : ""}${zip}`;
+    const domain = env.LEAD_FROM.split("@")[1] || "localhost";
+
+    // Send to each inbox on its own. The lead counts as delivered if at least one
+    // inbox gets it; any inbox that fails (e.g. not verified yet) is logged.
+    let delivered = 0;
+    for (const to of recipients) {
+      const raw = [
+        `From: Clemens Leads <${env.LEAD_FROM}>`,
+        `To: ${to}`,
+        email ? `Reply-To: ${email}` : null,
+        `Subject: ${headerSafe(subject)}`,
+        `Message-ID: <${crypto.randomUUID()}@${domain}>`,
+        `Date: ${new Date().toUTCString()}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=utf-8",
+        "Content-Transfer-Encoding: 8bit",
+        "",
+        lines.join("\r\n"),
+      ].filter((l) => l !== null).join("\r\n");
+      try {
+        await env.LEADS_EMAIL.send(new EmailMessage(env.LEAD_FROM, to, raw));
+        delivered++;
+      } catch (err) {
+        console.error("Lead email failed for one inbox", { to, error: String(err) });
+      }
     }
-  }
-  if (delivered === 0) {
-    console.error("Lead email failed for every inbox", { route, zip });
-    return json({ ok: false, error: "send_failed" }, 502);
-  }
+    if (delivered === 0) {
+      console.error("Lead email failed for every inbox", { route, zip });
+      return;
+    }
+  };
+  const job = deliver().catch((err) => console.error("Lead delivery error", String(err)));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
 
   return json({ ok: true, id: clean(lead.submission_id, 80), in_area: z.inArea, city: z.city, state: z.state });
 }
