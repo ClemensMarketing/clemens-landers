@@ -174,6 +174,8 @@ async function postViaZapier(env, { lead, name, phone, email, zip, z, route, pag
       "Requested a free estimate (exact price) on new gutters.",
     ].filter(Boolean).join(" ")),
   };
+  // The Zap's addlead step sends a raw "a=1&b=2" string, so keep & and = out of every value.
+  for (const k of Object.keys(payload)) payload[k] = String(payload[k] ?? "").replace(/&/g, " and ").replace(/=/g, "-");
   try {
     const res = await fetchWithTimeout(env.LP_ZAP_HOOK, {
       method: "POST",
