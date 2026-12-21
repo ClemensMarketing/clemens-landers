@@ -13,7 +13,7 @@ import { zipInfo } from "./zipdata.js";
 
 // How each page is named in lead emails. Only the Facebook ad page says FB.
 const PAGES = {
-  "home-gutters": { label: "Clemens-Gutters", path: "/", lpSender: "ClemensGutters.com Lander", lpSource: "", lpSubsource: "", lpSrsVar: "LP_SRS_HOME" },
+  "home-gutters": { label: "Clemens-Gutters", path: "/", lpSender: "ClemensGutters.com Lander", lpSource: "Internet", lpSubsource: "", lpSrsVar: "LP_SRS_HOME" },
   "fb-gutters": { label: "FB-Gutters", path: "/fb-gutters/", lpSender: "Facebook Gutter Leads", lpSource: "Internet", lpSubsource: "Facebook - Gutters", lpSrsVar: "LP_SRS_FB" },
 };
 
