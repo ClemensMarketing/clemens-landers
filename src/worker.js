@@ -143,9 +143,25 @@ async function handleLead(request, env, url) {
 
 async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page }) {
   const srs = env[page.lpSrsVar];
-  if (!env.LP_URL) return { ok: false, status: "not connected (LP_URL not set)" };
+  if (!env.LP_CLIENTID) return { ok: false, status: "not connected (LP_CLIENTID not set)" };
+  if (!env.LP_USERNAME || !env.LP_PASSWORD || !env.LP_APPKEY) return { ok: false, status: "not sent yet: LeadPerfection login not added in Cloudflare (LP_USERNAME, LP_PASSWORD, LP_APPKEY)" };
   if (!srs) return { ok: false, status: `not sent yet: ${page.lpSrsVar} (source ID) not set` };
   try {
+    // 1. Log in and get a token (same method as the working SalesRabbit integration)
+    const tokenRes = await fetchWithTimeout(`https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
+      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME, password: env.LP_PASSWORD, clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY }),
+    });
+    const tokenRaw = await tokenRes.text();
+    let token = "";
+    try { token = JSON.parse(tokenRaw).access_token || ""; } catch {}
+    if (!tokenRes.ok || !token) {
+      console.error("LeadPerfection login failed", { status: tokenRes.status, body: readable(tokenRaw) });
+      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}): ${readable(tokenRaw).slice(0, 200) || "no message"}. Enter this lead by hand.` };
+    }
+
+    // 2. Add the lead
     const parts = name.split(/\s+/);
     const first = parts.shift() || name;
     const last = parts.join(" ") || "-";
@@ -166,19 +182,18 @@ async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, rou
       productid: "Gtr", proddescr: "Gutters",
       LogNumber: clean(lead.submission_id, 60),
       sender: page.lpSender,
+      pro_id: "",
       srs_id: String(srs),
       waiver: "0",
       notes, Comments: notes,
     });
-    const res = await fetchWithTimeout(env.LP_URL, {
+    const res = await fetchWithTimeout(`https://lppost.leadperfection.com/${env.LP_CLIENTID}/addlead`, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", Authorization: `Bearer ${token}` },
       body,
     });
-    // LeadPerfection errors come back as HTML pages: keep only the readable text
-    const raw = await res.text();
-    const text = ascii(raw.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&[a-z]+;/gi, " ")).slice(0, 400);
-    console.log("LeadPerfection addleads", { route, status: res.status, body: text });
+    const text = readable(await res.text()).slice(0, 400);
+    console.log("LeadPerfection addlead", { route, status: res.status, body: text });
     const looksBad = /error|invalid|fail|denied|unauthori/i.test(text);
     if (!res.ok || looksBad) return { ok: false, status: `FAILED (HTTP ${res.status}): ${text || "no message"}. Enter this lead by hand.` };
     return { ok: true, status: `sent (source: ${page.lpSender}, srs_id ${srs}). Response: ${text || "OK"}` };
@@ -186,6 +201,11 @@ async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, rou
     console.error("LeadPerfection error", String(err));
     return { ok: false, status: "FAILED (no response from LeadPerfection). Enter this lead by hand." };
   }
+}
+
+// Turn an HTML or JSON reply into short readable text
+function readable(raw) {
+  return ascii(String(raw || "").replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&[a-z]+;/gi, " "));
 }
 
 async function fetchWithTimeout(url, opts, ms = 8000) {

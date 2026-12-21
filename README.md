@@ -26,7 +26,7 @@ To change the area, edit `data/service-zips.txt` and ask Claude to rebuild `src/
 
 ## LeadPerfection
 
-Each lead is also posted to LeadPerfection (`u6tya.leadperfection.com/batch/addleads.asp`, product `Gtr`). No login is used.
+Each lead is also posted to LeadPerfection: log in at `u6tya.leadperfection.com/api/token`, then post to `lppost.leadperfection.com/U6tya/addlead` (product `Gtr`). The login lives only in Cloudflare Secrets: `LP_USERNAME`, `LP_PASSWORD`, `LP_APPKEY`.
 Sender and source: **Facebook Gutter Leads** (/fb-gutters/) or **ClemensGutters.com Lander** (home page).
 Source IDs are `LP_SRS_FB` and `LP_SRS_HOME` in `wrangler.toml`; until they are set, leads are emailed only.
 Every lead email has a `LeadPerfection:` line saying whether it was sent; if it says FAILED, enter the lead by hand.
