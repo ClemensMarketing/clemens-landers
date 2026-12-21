@@ -144,7 +144,8 @@ async function handleLead(request, env, url) {
 async function postToLeadPerfection(env, args) {
   // Preferred: hand the lead to the Clemens Zapier Zap, which logs in to LeadPerfection
   // (LeadPerfection's API only accepts logins from approved sources like Zapier).
-  if (env.LP_ZAP_HOOK) return postViaZapier(env, args);
+  // Direct posting is the default. Set LP_USE_ZAPIER = "yes" to route through the Zapier Catch Hook instead.
+  if (env.LP_ZAP_HOOK && String(env.LP_USE_ZAPIER || "").toLowerCase() === "yes") return postViaZapier(env, args);
   return postDirect(env, args);
 }
 
@@ -202,35 +203,11 @@ async function postViaZapier(env, { lead, name, phone, email, zip, z, route, pag
 }
 
 async function postDirect(env, { lead, name, phone, email, zip, z, route, page }) {
+  // LeadPerfection's "Standard LP Post" (lppost .../addlead) needs no login: the client ID in the address is the credential.
   const srs = env[page.lpSrsVar];
   if (!env.LP_CLIENTID) return { ok: false, status: "not connected (LP_CLIENTID not set)" };
-  if (!env.LP_USERNAME || !env.LP_PASSWORD || !env.LP_APPKEY) return { ok: false, status: "not sent yet: LeadPerfection login not added in Cloudflare (LP_USERNAME, LP_PASSWORD, LP_APPKEY)" };
   if (!srs) return { ok: false, status: `not sent yet: ${page.lpSrsVar} (source ID) not set` };
   try {
-    // 1. Log in and get a token (same method as the working SalesRabbit integration)
-    const tokenUrl = `https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`;
-    const tokenRes = await fetchWithTimeout(tokenUrl, {
-      method: "POST",
-      redirect: "manual", // a redirect here means the API sent us to the website login page
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "ClemensLanders/1.0" },
-      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME.trim(), password: env.LP_PASSWORD.trim(), clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY.trim() }).toString(),
-    });
-    if (tokenRes.status >= 300 && tokenRes.status < 400) {
-      const loc = tokenRes.headers.get("location") || "(no location)";
-      console.error("LeadPerfection login redirected", { status: tokenRes.status, location: loc });
-      const lens = `[username ${env.LP_USERNAME.trim().length} characters, password ${env.LP_PASSWORD.trim().length} characters, app key ${env.LP_APPKEY.trim().length} characters, app key format ${/^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i.test(env.LP_APPKEY.trim()) ? "OK" : "NOT a standard key"}]`;
-      return { ok: false, status: `FAILED to log in: LeadPerfection rejected the login and redirected (HTTP ${tokenRes.status}) to ${ascii(loc).slice(0, 160)} ${lens}. Enter this lead by hand.` };
-    }
-    const tokenRaw = await tokenRes.text();
-    let token = "";
-    try { token = JSON.parse(tokenRaw).access_token || ""; } catch {}
-    if (!tokenRes.ok || !token) {
-      console.error("LeadPerfection login failed", { status: tokenRes.status, body: readable(tokenRaw) });
-      const hint = `[user length ${env.LP_USERNAME.trim().length}, app key length ${env.LP_APPKEY.trim().length}, content-type ${tokenRes.headers.get("content-type") || "?"}]`;
-      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}) ${hint}: ${readable(tokenRaw).slice(0, 200) || "no message"}. Enter this lead by hand.` };
-    }
-
-    // 2. Add the lead
     const parts = name.split(/\s+/);
     const first = parts.shift() || name;
     const last = parts.join(" ") || "-";
@@ -251,21 +228,23 @@ async function postDirect(env, { lead, name, phone, email, zip, z, route, page }
       productid: "Gtr", proddescr: "Gutters",
       LogNumber: clean(lead.submission_id, 60),
       sender: page.lpSender,
-      pro_id: "",
       srs_id: String(srs),
       waiver: "0",
       notes, Comments: notes,
-    });
+    }).toString();
     const res = await fetchWithTimeout(`https://lppost.leadperfection.com/${env.LP_CLIENTID}/addlead`, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", Authorization: `Bearer ${token}` },
+      redirect: "manual",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "ClemensLanders/1.0" },
       body,
     });
-    const text = readable(await res.text()).slice(0, 400);
+    const raw = await res.text();
+    let j = null; try { j = JSON.parse(raw); } catch {}
+    const text = (j ? `${j.status || ""} ${j.message || ""} ${j.error || ""}` : readable(raw)).trim().slice(0, 300);
     console.log("LeadPerfection addlead", { route, status: res.status, body: text });
-    const looksBad = /error|invalid|fail|denied|unauthori/i.test(text);
-    if (!res.ok || looksBad) return { ok: false, status: `FAILED (HTTP ${res.status}): ${text || "no message"}. Enter this lead by hand.` };
-    return { ok: true, status: `sent (source: ${page.lpSender}, srs_id ${srs}). Response: ${text || "OK"}` };
+    const added = j ? String(j.status).toUpperCase() === "OK" : /lead added/i.test(raw);
+    if (!res.ok || !added) return { ok: false, status: `FAILED (HTTP ${res.status}): ${text || "no message"}. Enter this lead by hand.` };
+    return { ok: true, status: `added (source: ${page.lpSender}, srs_id ${srs}). LeadPerfection says: ${ascii(j?.message || text)}` };
   } catch (err) {
     console.error("LeadPerfection error", String(err));
     return { ok: false, status: "FAILED (no response from LeadPerfection). Enter this lead by hand." };
