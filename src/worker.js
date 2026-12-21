@@ -207,7 +207,8 @@ async function postDirect(env, { lead, name, phone, email, zip, z, route, page }
     if (tokenRes.status >= 300 && tokenRes.status < 400) {
       const loc = tokenRes.headers.get("location") || "(no location)";
       console.error("LeadPerfection login redirected", { status: tokenRes.status, location: loc });
-      return { ok: false, status: `FAILED to log in: LeadPerfection redirected (HTTP ${tokenRes.status}) to ${ascii(loc).slice(0, 160)}. Enter this lead by hand.` };
+      const lens = `[username ${env.LP_USERNAME.trim().length} characters, password ${env.LP_PASSWORD.trim().length} characters, app key ${env.LP_APPKEY.trim().length} characters, app key format ${/^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i.test(env.LP_APPKEY.trim()) ? "OK" : "NOT a standard key"}]`;
+      return { ok: false, status: `FAILED to log in: LeadPerfection rejected the login and redirected (HTTP ${tokenRes.status}) to ${ascii(loc).slice(0, 160)} ${lens}. Enter this lead by hand.` };
     }
     const tokenRaw = await tokenRes.text();
     let token = "";
