@@ -27,9 +27,8 @@ LEAD_TO = "estimate@clemenshomesolutions.com,david.evans@clemenshomesolutions.co
 # Sender address on a domain that uses Cloudflare Email Routing (e.g. leads@clemensgutters.com).
 LEAD_FROM = "leads@clemensgutters.com"
 
-# LeadPerfection. The login (LP_USERNAME, LP_PASSWORD, LP_APPKEY) is NOT stored here:
-# it is entered in Cloudflare as encrypted secrets. Until it is, leads are emailed only.
-LP_CLIENTID = "U6tya"
+# LeadPerfection web lead posting (no login needed; identified by sender + source ID)
+LP_URL = "https://u6tya.leadperfection.com/batch/addleads.asp"
 # Source IDs (srs_id) from LeadPerfection for each page. Leave blank until known.
 LP_SRS_FB = ""     # Facebook Gutter Leads (/fb-gutters/)
 LP_SRS_HOME = ""   # ClemensGutters.com Lander (home page)

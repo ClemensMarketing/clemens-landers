@@ -143,24 +143,9 @@ async function handleLead(request, env, url) {
 
 async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page }) {
   const srs = env[page.lpSrsVar];
-  if (!env.LP_USERNAME || !env.LP_PASSWORD || !env.LP_APPKEY || !env.LP_CLIENTID) return { ok: false, status: "not connected yet (login not set in Cloudflare)" };
-  if (!srs) return { ok: false, status: `not sent: ${page.lpSrsVar} (source ID) not set` };
+  if (!env.LP_URL) return { ok: false, status: "not connected (LP_URL not set)" };
+  if (!srs) return { ok: false, status: `not sent yet: ${page.lpSrsVar} (source ID) not set` };
   try {
-    // 1. Get a token
-    const tokenRes = await fetchWithTimeout(`https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
-      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME, password: env.LP_PASSWORD, clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY }),
-    });
-    const tokenText = await tokenRes.text();
-    let token = "";
-    try { token = JSON.parse(tokenText).access_token || ""; } catch {}
-    if (!tokenRes.ok || !token) {
-      console.error("LeadPerfection token failed", { status: tokenRes.status, body: tokenText.slice(0, 300) });
-      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}). Enter this lead by hand.` };
-    }
-
-    // 2. Add the lead
     const parts = name.split(/\s+/);
     const first = parts.shift() || name;
     const last = parts.join(" ") || "-";
@@ -181,20 +166,20 @@ async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, rou
       productid: "Gtr", proddescr: "Gutters",
       LogNumber: clean(lead.submission_id, 60),
       sender: page.lpSender,
-      pro_id: "",
       srs_id: String(srs),
       waiver: "0",
       notes, Comments: notes,
     });
-    const addRes = await fetchWithTimeout(`https://lppost.leadperfection.com/${env.LP_CLIENTID}/addlead`, {
+    const res = await fetchWithTimeout(env.LP_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
       body,
     });
-    const addText = await addRes.text();
-    console.log("LeadPerfection addlead", { route, status: addRes.status, body: addText.slice(0, 300) });
-    if (!addRes.ok) return { ok: false, status: `FAILED (HTTP ${addRes.status}): ${ascii(addText).slice(0, 160)}. Enter this lead by hand.` };
-    return { ok: true, status: `sent (source: ${page.lpSender}, srs_id ${srs}). Response: ${ascii(addText).slice(0, 120)}` };
+    const text = ascii(await res.text()).slice(0, 200);
+    console.log("LeadPerfection addleads", { route, status: res.status, body: text });
+    const looksBad = /error|invalid|fail|denied|unauthori/i.test(text);
+    if (!res.ok || looksBad) return { ok: false, status: `FAILED (HTTP ${res.status}): ${text || "no message"}. Enter this lead by hand.` };
+    return { ok: true, status: `sent (source: ${page.lpSender}, srs_id ${srs}). Response: ${text || "OK"}` };
   } catch (err) {
     console.error("LeadPerfection error", String(err));
     return { ok: false, status: "FAILED (no response from LeadPerfection). Enter this lead by hand." };
