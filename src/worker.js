@@ -148,17 +148,25 @@ async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, rou
   if (!srs) return { ok: false, status: `not sent yet: ${page.lpSrsVar} (source ID) not set` };
   try {
     // 1. Log in and get a token (same method as the working SalesRabbit integration)
-    const tokenRes = await fetchWithTimeout(`https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`, {
+    const tokenUrl = `https://${env.LP_CLIENTID.toLowerCase()}.leadperfection.com/api/token`;
+    const tokenRes = await fetchWithTimeout(tokenUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
-      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME, password: env.LP_PASSWORD, clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY }),
+      redirect: "manual", // a redirect here means the API sent us to the website login page
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "ClemensLanders/1.0" },
+      body: new URLSearchParams({ grant_type: "password", username: env.LP_USERNAME.trim(), password: env.LP_PASSWORD.trim(), clientid: env.LP_CLIENTID, appkey: env.LP_APPKEY.trim() }).toString(),
     });
+    if (tokenRes.status >= 300 && tokenRes.status < 400) {
+      const loc = tokenRes.headers.get("location") || "(no location)";
+      console.error("LeadPerfection login redirected", { status: tokenRes.status, location: loc });
+      return { ok: false, status: `FAILED to log in: LeadPerfection redirected (HTTP ${tokenRes.status}) to ${ascii(loc).slice(0, 160)}. Enter this lead by hand.` };
+    }
     const tokenRaw = await tokenRes.text();
     let token = "";
     try { token = JSON.parse(tokenRaw).access_token || ""; } catch {}
     if (!tokenRes.ok || !token) {
       console.error("LeadPerfection login failed", { status: tokenRes.status, body: readable(tokenRaw) });
-      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}): ${readable(tokenRaw).slice(0, 200) || "no message"}. Enter this lead by hand.` };
+      const hint = `[user length ${env.LP_USERNAME.trim().length}, app key length ${env.LP_APPKEY.trim().length}, content-type ${tokenRes.headers.get("content-type") || "?"}]`;
+      return { ok: false, status: `FAILED to log in (HTTP ${tokenRes.status}) ${hint}: ${readable(tokenRaw).slice(0, 200) || "no message"}. Enter this lead by hand.` };
     }
 
     // 2. Add the lead
