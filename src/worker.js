@@ -175,7 +175,9 @@ async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, rou
       headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "*/*" },
       body,
     });
-    const text = ascii(await res.text()).slice(0, 200);
+    // LeadPerfection errors come back as HTML pages: keep only the readable text
+    const raw = await res.text();
+    const text = ascii(raw.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&[a-z]+;/gi, " ")).slice(0, 400);
     console.log("LeadPerfection addleads", { route, status: res.status, body: text });
     const looksBad = /error|invalid|fail|denied|unauthori/i.test(text);
     if (!res.ok || looksBad) return { ok: false, status: `FAILED (HTTP ${res.status}): ${text || "no message"}. Enter this lead by hand.` };
