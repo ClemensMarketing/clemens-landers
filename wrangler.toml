@@ -28,7 +28,9 @@ LEAD_TO = "estimate@clemenshomesolutions.com,david.evans@clemenshomesolutions.co
 LEAD_FROM = "leads@clemensgutters.com"
 
 # LeadPerfection (same method as the SalesRabbit integration: log in, then post to lppost.../addlead).
-# The login is NOT stored here. Add LP_USERNAME, LP_PASSWORD and LP_APPKEY in Cloudflare as Secrets.
+# Leads go to LeadPerfection through a Zapier Zap: add its Catch Hook URL in Cloudflare as the Secret LP_ZAP_HOOK.
+# (Direct posting with LP_USERNAME / LP_PASSWORD / LP_APPKEY is kept as a fallback, but LeadPerfection redirects
+#  logins from Cloudflare to its website login page, so Zapier is the working route.)
 LP_CLIENTID = "U6tya"
 # Source IDs (srs_id) from LeadPerfection for each page. Leave blank until known.
 LP_SRS_FB = "169"  # Internet > Facebook - Gutters (/fb-gutters/)

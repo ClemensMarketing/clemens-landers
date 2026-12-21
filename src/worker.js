@@ -141,7 +141,56 @@ async function handleLead(request, env, url) {
   return json({ ok: true, id: clean(lead.submission_id, 80), in_area: z.inArea, city: z.city, state: z.state });
 }
 
-async function postToLeadPerfection(env, { lead, name, phone, email, zip, z, route, page }) {
+async function postToLeadPerfection(env, args) {
+  // Preferred: hand the lead to the Clemens Zapier Zap, which logs in to LeadPerfection
+  // (LeadPerfection's API only accepts logins from approved sources like Zapier).
+  if (env.LP_ZAP_HOOK) return postViaZapier(env, args);
+  return postDirect(env, args);
+}
+
+async function postViaZapier(env, { lead, name, phone, email, zip, z, route, page }) {
+  const srs = env[page.lpSrsVar];
+  if (!srs) return { ok: false, status: `not sent yet: ${page.lpSrsVar} (source ID) not set` };
+  const parts = name.split(/\s+/);
+  const payload = {
+    firstname: ascii(parts.shift() || name),
+    lastname: ascii(parts.join(" ") || "-"),
+    phone1: phone.slice(-10),
+    email,
+    city: ascii(z.city), state: z.state, zip,
+    in_service_area: z.inArea ? "yes" : "no",
+    productid: "Gtr",
+    proddescr: "Gutters",
+    srs_id: String(srs),
+    sender: page.lpSender,
+    LogNumber: clean(lead.submission_id, 60),
+    page: page.path,
+    notes: ascii([
+      `${page.lpSender}.`,
+      z.inArea ? "In service area." : "OUT OF SERVICE AREA.",
+      `Page: ${page.path}`,
+      lead.utm_campaign ? `Campaign: ${clean(lead.utm_campaign, 120)}` : "",
+      lead.utm_content ? `Ad: ${clean(lead.utm_content, 120)}` : "",
+      "Requested a free estimate (exact price) on new gutters.",
+    ].filter(Boolean).join(" ")),
+  };
+  try {
+    const res = await fetchWithTimeout(env.LP_ZAP_HOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const text = readable(await res.text()).slice(0, 200);
+    console.log("Zapier hook", { route, status: res.status, body: text });
+    if (!res.ok) return { ok: false, status: `FAILED to reach Zapier (HTTP ${res.status}): ${text}. Enter this lead by hand.` };
+    return { ok: true, status: `handed to Zapier for LeadPerfection (source: ${page.lpSender}, srs_id ${srs}). Check Zapier's Zap history if it doesn't appear.` };
+  } catch (err) {
+    console.error("Zapier hook error", String(err));
+    return { ok: false, status: "FAILED (no response from Zapier). Enter this lead by hand." };
+  }
+}
+
+async function postDirect(env, { lead, name, phone, email, zip, z, route, page }) {
   const srs = env[page.lpSrsVar];
   if (!env.LP_CLIENTID) return { ok: false, status: "not connected (LP_CLIENTID not set)" };
   if (!env.LP_USERNAME || !env.LP_PASSWORD || !env.LP_APPKEY) return { ok: false, status: "not sent yet: LeadPerfection login not added in Cloudflare (LP_USERNAME, LP_PASSWORD, LP_APPKEY)" };
