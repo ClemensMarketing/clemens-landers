@@ -330,14 +330,15 @@ form{margin-top:18px;display:grid;gap:14px}
 /* ===== Reviews ===== */
 .reviews .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 @media (max-width:720px){.reviews .grid{grid-template-columns:1fr}}
-blockquote{margin:0;padding:24px;background:var(--surface);border-top:4px solid var(--navy)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) blockquote{border-top-color:var(--gold)}}
-:root[data-theme="dark"] blockquote{border-top-color:var(--gold)}
-blockquote p{font-size:1.0625rem}
-.stars{display:flex;gap:3px;margin-bottom:12px;color:var(--gold)}
-.stars svg{width:20px;height:20px;display:block}
-blockquote footer{margin-top:14px;font-weight:700;font-size:.9375rem}
-blockquote footer span{font-weight:500;color:var(--muted)}
+blockquote.rv{margin:0;padding:20px 22px 22px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;box-shadow:0 1px 2px rgba(60,64,67,.12),0 1px 3px 1px rgba(60,64,67,.08);display:flex;flex-direction:column}
+.rv-head{display:flex;align-items:center;gap:12px}
+.rv-av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.125rem;line-height:1}
+.rv-who{display:flex;flex-direction:column;min-width:0}
+.rv-name{font-weight:700;font-size:1rem;color:#1f1f1f}
+.rv-meta{font-size:.8125rem;color:#5f6368}
+.rv .stars{display:flex;gap:2px;margin:14px 0 8px;color:#FFB81C}
+.rv .stars svg{width:18px;height:18px;display:block}
+.rv p{font-size:1rem;line-height:1.55;color:#3c4043;margin:0}
 .reviews .more{margin-top:24px}
 
 /* ===== Estimate steps ===== */
@@ -773,7 +774,7 @@ function render(){
   const points = s.points.map(([t,d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join("");
   const lxBg = r.gallery && r.gallery[2] ? r.gallery[2].src : "";
   const leafx = s.leafx ? `<div class="leafx"${note(s.leafx.note)}><h3>${esc(s.leafx.title)}</h3><p>${esc(s.leafx.text)}</p>${r.leafxImage ? `<img class="leafx-img" src="${r.leafxImage.src}" alt="${esc(r.leafxImage.alt)}" loading="lazy" decoding="async">` : ""}</div>` : "";
-  const reviews = s.reviews.map(v => `<blockquote${note(v.note || "Review copied from the main site: confirm the original is still public and was rated 5 stars")}><div class="stars" role="img" aria-label="5 out of 5 stars">${STAR.repeat(5)}</div><p>“${esc(v.text)}”</p><footer>${esc(v.name)} <span>${esc(v.meta)}</span></footer></blockquote>`).join("");
+  const reviews = s.reviews.map(v => `<blockquote class="rv"${note(v.note || "Review copied from the main site: confirm the original is still public and was rated 5 stars")}><div class="rv-head"><span class="rv-av" aria-hidden="true">${esc((v.name || "?").trim().charAt(0).toUpperCase())}</span><span class="rv-who"><span class="rv-name">${esc(v.name)}</span><span class="rv-meta">${esc(v.meta)}</span></span></div><div class="stars" role="img" aria-label="Rated 5 out of 5 stars">${STAR.repeat(5)}</div><p>${esc(v.text)}</p></blockquote>`).join("");
   const faq = s.faq.map(([q,a,n]) => `<details${note(n)}><summary>${esc(q)}</summary><div class="a">${esc(a)}${q.startsWith("Do you work") ? ` ${ext(L.areas,"Check our service areas")}` : ""}</div></details>`).join("");
 
   const callTop = `<div class="hdr-ctas${phone ? "" : " no-phone"}">${phone ? `<a class="hdr-call" href="${telHref(phone)}" data-call aria-label="Call today: ${esc(phone)}">${phoneIcon}<span class="hc-txt"><small>Call today</small>${esc(phone)}</span></a>` : `<a class="hdr-est" href="#estimate" data-est>Free estimate</a>`}</div>`;
