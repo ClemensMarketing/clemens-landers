@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WLLHHFHV');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -447,6 +454,9 @@ blockquote{box-shadow:var(--sh-1)}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLLHHFHV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div id="app"></div>
 
 <script>
@@ -671,7 +681,7 @@ function routeFromLocation(){
 
 /* ---------- Analytics ---------- */
 window.dataLayer = window.dataLayer || [];
-function track(event, data){ window.dataLayer.push(Object.assign({ event }, data || {})); }
+function track(event, data){ var e = Object.assign({ event }, data || {}); window.dataLayer.push(e); try { if (window.clemensPixelHook) window.clemensPixelHook(e); } catch(err){} }
 
 /* ---------- First-touch attribution ---------- */
 function readCookie(name){
@@ -1142,8 +1152,8 @@ render();
   var id = window.CLEMENS_PIXEL_ID; if(!id) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', id); fbq('track', 'PageView');
-  var dl = window.dataLayer = window.dataLayer || []; var push = dl.push.bind(dl);
-  dl.push = function(e){
+  // Called directly by track(), so it keeps working after Google Tag Manager takes over dataLayer.push
+  window.clemensPixelHook = function(e){
     try{
       if(e && e.event === 'lead_form_submit_success'){
         if(e.in_area === false) fbq('trackCustom','OutOfAreaLead',{content_name:e.route||''});
@@ -1151,7 +1161,6 @@ render();
       }
       if(e && e.event === 'click_to_call') fbq('track','Contact',{content_name:e.route||''});
     }catch(err){}
-    return push(e);
   };
 })();
 </script>
